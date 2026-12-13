@@ -19,8 +19,9 @@ function layout(game) {
   return slots;
 }
 
-const under = (slots, x, y) => (y < Y0 || y > Y0 + S ? null : slots.find(s => x >= s.x && x <= s.x + S) || null);
-export const hudSlotAt = (game, x, y) => under(layout(game), x, y);
+// slop: a finger may miss a slot a little above or below (sideways there is no room to spare)
+const under = (slots, x, y, slop = 0) => (y < Y0 - slop || y > Y0 + S + slop ? null : slots.find(s => x >= s.x && x <= s.x + S) || null);
+export const hudSlotAt = (game, x, y) => under(layout(game), x, y, game.slop);
 
 // The slot under (x,y): undefined = not on the bar, null = an empty slot.
 export function hudPick(game, x, y) {

@@ -1,6 +1,6 @@
 // Base for a close-up scene: the back button, Escape, and the darkened edges.
 import { W, H } from './proj.js';
-import { roundRect } from './util.js';
+import { roundRect, inBox } from './util.js';
 
 export class CloseUp {
   constructor({ backLabel = 'Step back', backInset = 24 } = {}) {
@@ -9,7 +9,7 @@ export class CloseUp {
     this.t = 0;
   }
   close() { this.game.pop({}); }
-  inBack(x, y) { const b = this.back; return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
+  inBack(x, y) { return inBox(this.back, x, y, this.game.slop); }
   onPointerMove(x, y) { this.mx = x; this.my = y; }
   onPointerDown(x, y) { if (this.inBack(x, y)) this.close(); }
   onKey(k) { if (k === 'Escape') this.close(); }

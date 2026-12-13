@@ -6,7 +6,7 @@
 // x and y are the point looked at, 0..1 across the picture; zoom 1 shows all of it.
 // Each shot moves from where the last one ended. The first starts at `from`.
 import { W, H } from './proj.js';
-import { clamp, easeInOut, lerp, roundRect, wrapText } from './util.js';
+import { clamp, easeInOut, lerp, roundRect, wrapText, inBox } from './util.js';
 
 const PAUSE = 1.2, FADE = 0.8;
 const TRAVEL = 0.65;                          // the camera arrives this far through a shot, then rests
@@ -20,7 +20,7 @@ export class Cutscene {
     this.t = 0; this.shotT = 0; this.leaving = null;
     this.skip = { x: W - 154, y: 24, w: 130, h: 48 };
   }
-  inSkip(x, y) { const b = this.skip; return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
+  inSkip(x, y) { return inBox(this.skip, x, y, this.game.slop); }
 
   onShow() { this.open(); }                 // reached by a click, so sound is already allowed
   onEnter() { this.open(); }                // the same, when pushed over a room

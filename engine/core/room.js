@@ -1,7 +1,7 @@
 // A walkable room: Diablo-style click-to-move, walk-up-then-interact.
 import { W, H, PPU, SIN, COS, toScreen, toGround, frameRoom } from './proj.js';
 import { Grid } from './path.js';
-import { makeCanvas, roundRect, wrapText, rng } from './util.js';
+import { makeCanvas, roundRect, wrapText, rng, inBox } from './util.js';
 import { drawWallDecor } from './walldecor.js';
 import { drawHud, hudPick } from './hud.js';
 import { bakeFloor, bakeBackWall, bakeFlaredBackWall, bakeSideWalls } from './textures.js';
@@ -50,7 +50,7 @@ export class RoomScene {
 
   onResume(result) { this.pendingResult = result; this.resumed = true; }
 
-  inMenuButton(x, y) { const b = MENU; return !!this.openMenu && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
+  inMenuButton(x, y) { return !!this.openMenu && inBox(MENU, x, y, this.game.slop); }
 
   speak(id, vars) { this.next = []; this.say = { text: this.game.line(id, vars), shown: 0 }; this.game.voice.play(id); }
   speakAll(id, ...rest) { this.speak(id); this.next = rest; }      // one line after another, a click between each; a function may end the list

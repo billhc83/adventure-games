@@ -9,7 +9,7 @@ export class Sound {
     this.buffers = new Map(); this.loops = {};
     this.ctx = null; this.out = null; this.muted = false;
     const wake = () => this.ctx?.resume();    // a browser holds sound back until a click or key
-    addEventListener('pointerdown', wake); addEventListener('keydown', wake);
+    for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, wake);   // a finger counts when it lifts
   }
   async load(folder) {
     if (!folder) return;

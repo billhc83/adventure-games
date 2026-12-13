@@ -4,6 +4,7 @@ import { loadImg, loadSprite, loadSheet, loadPuppet } from './assets.js';
 import { Cutscene } from './cutscene.js';
 import { Menu } from './menu.js';
 import { loadingScreen } from './loading.js';
+import { touch, canFill, filled, fill, unfill } from './screen.js';
 import { storage, capture, restore, SLOTS, slotKey } from './saves.js';
 
 const SAVE_EVERY = 0.5;                       // seconds
@@ -42,6 +43,8 @@ export async function boot(manifest, canvas) {
   const settingsKey = `${manifest.id}:settings`;
   const settings = { muted: false, ...storage.read(settingsKey) };
   game.mute(settings.muted);
+  // A phone goes full screen at the first tap, unless the player has left it from a menu.
+  if (touch && canFill) addEventListener('pointerup', () => { if (settings.full !== false) fill(); });
   let room = null, saveKey = null, written = null, since = 0;   // saveKey: the slot being played
 
   // Rooms are built again on every visit: anything that must last is in game.state.
@@ -69,6 +72,10 @@ export async function boot(manifest, canvas) {
     id: 'sound', label: `Sound: ${settings.muted ? 'off' : 'on'}`,
     run() { settings.muted = !settings.muted; game.mute(settings.muted); storage.write(settingsKey, settings); },
   });
+  const screenButtons = () => !(touch && canFill) ? [] : [{   // going back to full screen is done by the tap itself, above
+    id: 'full', label: filled() ? 'Leave full screen' : 'Full screen',
+    run() { settings.full = !filled(); if (!settings.full) unfill(); storage.write(settingsKey, settings); },
+  }];
   function newGame(slot) {
     saveKey = slotKey(manifest.id, slot);
     storage.remove(saveKey);
@@ -100,7 +107,7 @@ export async function boot(manifest, canvas) {
     };
   }
   function titleMenu() {
-    return new Menu({ title: manifest.title, image: intro?.image, items: () => [...SLOTS.map(slotButton), soundButton()] });
+    return new Menu({ title: manifest.title, image: intro?.image, items: () => [...SLOTS.map(slotButton), soundButton(), ...screenButtons()] });
   }
   function pauseMenu() {
     const resume = () => game.pop({}, { fade: true });
@@ -108,6 +115,7 @@ export async function boot(manifest, canvas) {
       { id: 'resume', label: 'Back to the game', run: resume },
       { id: 'title', label: 'Save and quit', run: toTitle },
       soundButton(),
+      ...screenButtons(),
     ] });
   }
 

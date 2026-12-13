@@ -1,4 +1,4 @@
-// The foot of the clock tower: a stone stair with three steps fallen out, and a little wall clock that stopped,
+// The foot of the clock tower: a stone stair climbing to a high door, with three steps fallen out, and a little wall clock that stopped,
 // set in gem, the moment the Heartstone left its cradle.
 import { makeSprite, makeWallSpot, stamp } from '../../../engine/core/props.js';
 import { makeRoom } from '../../../engine/core/room.js';
@@ -6,8 +6,11 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { STONE, floor } from './towerlook.js';
 import { leadFrom } from './follow.js';
 
-const ROOM = { w: 8.5, d: 5, wallH: 2.6, spawn: { x: 4.2, y: 0.9 } };
-const DOOR = { x: 4.2, y: 0.32 }, STAIR = { x: 5.3, y: 4.0 };
+const ROOM = { w: 8.5, d: 5, wallH: 3.75, spawn: { x: 4.2, y: 0.9 } };
+const DOOR = { x: 4.2, y: 0.32 }, STAIR = { x: 6.062, y: 4.555 };
+const TOP = { x: 5.14, z: 3.0 };                     // the lit door at the head of the stair
+
+const SCONCES = [[0.5, 1.4], [7.9, 2.3]];             // the right-hand one hangs higher, clear of the landing
 
 export const buildTowerStairs = sprites => makeRoom(definition(sprites), () => {
   const props = [];
@@ -18,7 +21,7 @@ export const buildTowerStairs = sprites => makeRoom(definition(sprites), () => {
   step.sortY = ROOM.d;
   props.push(step);
 
-  const stair = makeSprite({ id: 'stair', name: 'Tower stair', ...STAIR, w: 3.0, d: 0.8, h: 2.1,
+  const stair = makeSprite({ id: 'stair', name: 'Tower stair', ...STAIR, w: 4.5, d: 0.95, h: 3.6,
     use: { x: 3.9, y: 3.0 },
     onUse: (room) => {
       if (!room.game.flags.stairGrown) return room.speak('tower.stair.broken');
@@ -40,7 +43,7 @@ export const buildTowerStairs = sprites => makeRoom(definition(sprites), () => {
   };
   props.push(stair);
 
-  props.push(makeWallSpot({ id: 'gem-clock', name: 'Little clock', lean: 0, x: 1.8, w: 0.8, z0: 0.9, h: 1.0, use: { x: 1.8, y: 4.3 },
+  props.push(makeWallSpot({ id: 'gem-clock', name: 'Little clock', lean: 0, x: 1.4, w: 0.8, z0: 0.9, h: 1.0, use: { x: 1.4, y: 4.3 },
     onUse: (room) => room.speak('tower.gemclock'),
     paint: (ctx, p) => stamp(ctx, sprites.gemClock, p.center.x, p.center.y, { scale: 1.25, shadow: .5 }) }, ROOM.d, ROOM.w, ROOM.wallH));
 
@@ -62,10 +65,10 @@ function definition(sprites) {
     entries: { library: { x: DOOR.x, y: 0.9, dir: 4 }, clockroom: { x: 3.9, y: 3.0, dir: 0 } },
     wallLook: STONE(71),
     floorLook: floor(ROOM, 72, 225, 10, 20, 0.6),
-    window: { x: 3.4 },
-    decor: [{ sprite: sprites.window, x: 3.4, z0: 1.0 }, ...[0.5, 7.9].map(x => ({ sprite: sprites.sconce, x, z0: 1.4 }))],
-    glows: [0.5, 7.9].map(x => ({ x: x - .15, y: ROOM.d - .1, z: 1.9, r: 85 })),
-    lights: [{ x: STAIR.x, y: 3.6, z: 1.0, r: 280 }, { x: 1.8, y: 4.4, z: 1.2, r: 190 }, { x: DOOR.x, y: 0.4, z: 0.2, r: 180 }],
+    window: { x: 2.9 },
+    decor: [{ sprite: sprites.window, x: 2.9, z0: 1.0 }, ...SCONCES.map(([x, z0]) => ({ sprite: sprites.sconce, x, z0 }))],
+    glows: [...SCONCES.map(([x, z0]) => ({ x: x - .15, y: ROOM.d - .1, z: z0 + .5, r: 85 })), { x: TOP.x, y: 4.9, z: TOP.z, r: 120 }],
+    lights: [{ x: TOP.x, y: 4.8, z: TOP.z - .1, r: 230 }, { x: STAIR.x, y: 3.6, z: 1.0, r: 280 }, { x: 1.8, y: 4.4, z: 1.2, r: 190 }, { x: DOOR.x, y: 0.4, z: 0.2, r: 180 }],
     onArrive(room) {
       if (room.game.flags.seenTower) return;
       room.game.flags.seenTower = true;

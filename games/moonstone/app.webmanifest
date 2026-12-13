@@ -1,0 +1,17 @@
+{
+  "name": "Larkhollow: The Sleepy Heartstone",
+  "short_name": "Larkhollow",
+  "start_url": "../../index.html?game=moonstone",
+  "scope": "../../",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -21,6 +21,9 @@ export function makeCanvas(w, h) {
   return c;
 }
 
+// Is (x,y) in the box, or no more than `slop` outside it?
+export const inBox = (b, x, y, slop = 0) => x >= b.x - slop && x <= b.x + b.w + slop && y >= b.y - slop && y <= b.y + b.h + slop;
+
 export function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);

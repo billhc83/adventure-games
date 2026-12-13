@@ -3,6 +3,7 @@ import { W, H } from './proj.js';
 import { clamp, easeIn, easeOut, makeCanvas } from './util.js';
 import { Voice } from './voice.js';
 import { Sound } from './sound.js';
+import { touch, turned } from './screen.js';
 
 export class Game {
   constructor(canvas) {
@@ -19,6 +20,7 @@ export class Game {
     this.sound = new Sound();
     this.held = null;          // { type: module id, id } currently selected from the bar
     this.time = 0;             // seconds of play
+    this.slop = touch ? 16 : 0; // how far outside a small button a finger still counts
     this.mouse = { x: -1, y: -1 };
     this._bindInput();
   }
@@ -59,6 +61,7 @@ export class Game {
 
   _pos(e) {
     const r = this.canvas.getBoundingClientRect();
+    if (turned()) return { x: (e.clientY - r.top) * W / r.height, y: (r.right - e.clientX) * H / r.width };
     return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
   }
   _bindInput() {
