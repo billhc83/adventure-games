@@ -1,4 +1,5 @@
 // Every carryable item, with a code-drawn icon. Icons draw centred on (0,0) inside a ~44px box.
+import { PaperScene } from './closeups/papers.js';
 export const ITEMS = {
   spectacles: { name: 'Spectacles', icon(c) {
     c.strokeStyle = '#d6aa44'; c.lineWidth = 3; c.lineCap = 'round';
@@ -98,7 +99,7 @@ export const ITEMS = {
     c.fillStyle = '#ffe37a';
     for (const [x, y] of [[-5, 6], [6, -1], [3, 11]]) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); }
   } },
-  recipeCard: { name: 'Recipe card', icon(c) {
+  recipeCard: { name: 'Recipe card', read: (game, from) => game.push(new PaperScene({ line: 'library.recipe' }), from), icon(c) {
     c.fillStyle = '#f1e2b8'; c.strokeStyle = '#8a6a3a'; c.lineWidth = 2; c.fillRect(-15, -19, 30, 38); c.strokeRect(-15, -19, 30, 38);
     c.fillStyle = '#8a6a3a'; for (let i = 0; i < 4; i++) c.fillRect(-9, -11 + i * 7, 18 - (i % 2) * 5, 2);
     c.fillStyle = '#4f9a5a'; c.beginPath(); c.ellipse(9, 13, 7, 4, -.6, 0, 7); c.fill();

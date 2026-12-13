@@ -53,7 +53,7 @@ export class RoomScene {
   inMenuButton(x, y) { const b = MENU; return !!this.openMenu && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
 
   speak(id, vars) { this.next = []; this.say = { text: this.game.line(id, vars), shown: 0 }; this.game.voice.play(id); }
-  speakAll(id, ...rest) { this.speak(id); this.next = rest; }      // one line after another, a click between each
+  speakAll(id, ...rest) { this.speak(id); this.next = rest; }      // one line after another, a click between each; a function may end the list
 
   // ---- input
   pick(x, y) {
@@ -66,7 +66,7 @@ export class RoomScene {
     if (this.inMenuButton(x, y)) return this.openMenu({ x: MENU.x + MENU.w / 2, y: MENU.y + MENU.h / 2 });
     if (this.say) {
       if (this.say.shown < this.say.text.length) this.say.shown = this.say.text.length;
-      else { this.say = null; this.game.voice.stop(); if (this.next.length) this.speakAll(...this.next); }
+      else { this.say = null; this.game.voice.stop(); if (typeof this.next[0] === 'function') this.next.shift()(this); else if (this.next.length) this.speakAll(...this.next); }
       return;
     }
     const slot = hudPick(this.game, x, y);                        // undefined = not on the bar

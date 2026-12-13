@@ -102,6 +102,7 @@ export default {
   'ui.end.title': 'The End',
 
   // Button, in the tower and after the bird
+  'frog.follow': croak('Ribbit!', 'I think Button wants us to follow.'),
   'frog.lib.rubble': croak('Croak!', '(Button pats a fallen stone, and then stares at your spell bar.)'),
   'frog.lib.tower': croak('Ribbit!', '(Button hops to the stair door and looks up.)'),
   'frog.tower.stair': croak('Croak.', '(Button peers into the gap in the stair, and then at your spell bar.)'),

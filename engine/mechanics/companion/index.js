@@ -10,9 +10,11 @@ const dirOf = (vx, vy) => (((Math.round((Math.atan2(vy, vx) * 180 / Math.PI + 90
 const HOP_TIME = 0.42, HOP_HEIGHT = 0.28;
 
 // hints(room) returns line ids to cycle through; reactions maps a held thing's module id to a line id.
-export function makeCompanion(sprite, { id, name, x, y, hints, reactions = {} }) {
+// lead(room), if given, may return { x, y, line }: the pet says the line, hops to that spot and waits there.
+export function makeCompanion(sprite, { id, name, x, y, hints, lead, reactions = {} }) {
   const m = sprite.meta, k = PPU / m.ppu;
   let hop = null, pause = 1, land = 0, wander = 5 + Math.random() * 5, hintIdx = 0;
+  let way = null;                                             // waypoints still to hop along, while leading
   const p = {
     id, name, x, y, solid: false, interactive: true, flat: false, dir: 0, z: 0, sy: 1, sx: 1, t: 0,
     sortY: y, center: { x: 0, y: 0 },
@@ -27,6 +29,9 @@ export function makeCompanion(sprite, { id, name, x, y, hints, reactions = {} })
     },
     onItem(room, h) { if (!reactions[h.type]) return false; room.speak(reactions[h.type], { name }); return true; },
     onUse(room) {
+      const to = lead?.(room);
+      way = to ? room.grid.findPath(p, to) : null;
+      if (to) return room.speak(to.line);
       const lines = hints(room);
       room.speak(lines[hintIdx++ % lines.length]);
     },
@@ -53,6 +58,7 @@ export function makeCompanion(sprite, { id, name, x, y, hints, reactions = {} })
   }
 
   p.follow = room => {                                       // land beside the player on entering a room
+    way = null;
     const pl = room.player;
     for (const a of [Math.PI, 0, -Math.PI / 2, -2.4, -.7]) {
       const tx = pl.x + Math.cos(a) * .8, ty = pl.y + Math.sin(a) * .8;
@@ -78,7 +84,11 @@ export function makeCompanion(sprite, { id, name, x, y, hints, reactions = {} })
       else { p.sy = 1 + .02 * Math.sin(p.t * 2.2); p.sx = 1 - .01 * Math.sin(p.t * 2.2); }
       pause -= dt; wander -= dt;
       if (pause <= 0) {
-        if (dist > 1.5) hopToward(room, pl.x, pl.y, Math.min(dist > 3 ? .9 : .6, dist - 1.0));
+        if (way) {                                             // leading: on to the spot, then wait there
+          while (way.length && Math.hypot(way[0].x - p.x, way[0].y - p.y) < .15) way.shift();
+          if (way.length && !hopToward(room, way[0].x, way[0].y, Math.min(.9, Math.hypot(way[0].x - p.x, way[0].y - p.y)))) way.shift();
+        }
+        else if (dist > 1.5) hopToward(room, pl.x, pl.y, Math.min(dist > 3 ? .9 : .6, dist - 1.0));
         else if (wander <= 0) { wander = 6 + Math.random() * 8; hopToward(room, p.x + (Math.random() - .5) * 2, p.y + (Math.random() - .5) * 2, .3); }
       }
       if (!hop && dist > .3) p.dir = dirOf(dx, dy);            // resting: look at the player

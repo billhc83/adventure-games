@@ -1,4 +1,5 @@
-// Carried items. `items` is { id: { name, icon(ctx) } }; icons draw centred on (0,0) inside a ~44px box.
+// Carried items. `items` is { id: { name, icon(ctx), read? } }; icons draw centred on (0,0) inside a ~44px box.
+// An item with read(game, from) is a paper: clicking it on the bar opens it, so it is never held.
 export default function inventory({ items, slots = 6 }) {
   let newItem = null;                       // for the glow on a fresh pickup; not saved
   return {
@@ -15,7 +16,8 @@ export default function inventory({ items, slots = 6 }) {
         const id = this.items_[i];
         if (!id) return { filled: false };
         return {
-          filled: true, name: items[id].name, lift: true, hold: { type: 'inventory', id }, icon: items[id].icon,
+          filled: true, name: items[id].name, lift: true, icon: items[id].icon,
+          ...(items[id].read ? { open: from => items[id].read(this.game, from) } : { hold: { type: 'inventory', id } }),
           glow: () => newItem?.id === id ? Math.max(0, 1 - (this.game.time - newItem.t) / 1.6) * (.5 + .5 * Math.sin(this.game.time * 10)) : 0,
         };
       }) };

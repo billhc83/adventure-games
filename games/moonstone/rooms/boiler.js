@@ -8,6 +8,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { GaugeScene, PlateScene } from '../closeups/gauges.js';
 import { WinterScene, paintWinter } from '../closeups/winter.js';
 import { stonework } from './outdoors.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9, d: 5.4, wallH: 2.6, spawn: { x: 2.2, y: 3.0 } };
 const STAIR = { x: 1.1, y: 4.5 }, VALVE = { x: 3.0, y: 4.4 }, BOILER = { x: 4.5, y: 4.55 }, BOARD = { x: 6.9, y: 4.85 };
@@ -179,6 +180,7 @@ export const buildBoiler = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 4.0, y: 1.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('boiler'),
     hints: (room) => {
       const f = room.game.flags;
       const frost = f.boilerLit && !f.paintingThawed ? ['frog.boiler.painting'] : [];

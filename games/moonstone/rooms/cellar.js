@@ -8,6 +8,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { ChannelScene } from '../closeups/channels.js';
 import { stonework, ivy } from './outdoors.js';
 import { hide, huntHint } from './pieces.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9, d: 5.6, wallH: 2.6, spawn: { x: 2.2, y: 3.5 } };
 const ROPE = { x: 1.2, y: 4.5 }, SPRITE = { x: 5.6, y: 3.8 }, ICE = { x: 7.7, y: 2.0 };
@@ -163,6 +164,7 @@ export const buildCellar = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 4.7, y: 1.3,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('well'),
     hints: (room) => {
       const f = room.game.flags;
       if (huntHint(f, 'well')) return huntHint(f, 'well');

@@ -563,6 +563,18 @@
     "take": "9d03001dc2d6",
     "seconds": 6.94
   },
+  "tobin.pip": {
+    "take": "fd0733bf1a8f",
+    "seconds": 3.6
+  },
+  "tobin.librarian": {
+    "take": "fd3b5dc511c6",
+    "seconds": 5.62
+  },
+  "tobin.stairs": {
+    "take": "6c4ae0588e6f",
+    "seconds": 4.15
+  },
   "frog.court.tobin": {
     "take": "2f1466e7d89f",
     "seconds": 5.52
@@ -598,6 +610,18 @@
   "librarian.stone": {
     "take": "6808106a034c",
     "seconds": 4.73
+  },
+  "librarian.tobin": {
+    "take": "7757d7e4f1a8",
+    "seconds": 4.32
+  },
+  "librarian.cinnamon": {
+    "take": "895795e14ab8",
+    "seconds": 3.53
+  },
+  "librarian.fireflies": {
+    "take": "f0e1a0b1395b",
+    "seconds": 4.51
   },
   "librarian.idle": {
     "take": "cedf4985ead2",
@@ -1387,6 +1411,10 @@
     "take": "e4017b691835",
     "seconds": 4.85
   },
+  "hall.ottoline.tobin": {
+    "take": "b117bbadd966",
+    "seconds": 4.85
+  },
   "note.riddle": {
     "take": "1aaa240d7a5e",
     "seconds": 3.29
@@ -1707,32 +1735,8 @@
     "take": "279b75f3352c",
     "seconds": 3.79
   },
-  "tobin.pip": {
-    "take": "fd0733bf1a8f",
-    "seconds": 3.6
-  },
-  "tobin.librarian": {
-    "take": "fd3b5dc511c6",
-    "seconds": 5.62
-  },
-  "tobin.stairs": {
-    "take": "6c4ae0588e6f",
-    "seconds": 4.15
-  },
-  "librarian.tobin": {
-    "take": "7757d7e4f1a8",
-    "seconds": 4.32
-  },
-  "librarian.cinnamon": {
-    "take": "895795e14ab8",
-    "seconds": 3.53
-  },
-  "librarian.fireflies": {
-    "take": "f0e1a0b1395b",
-    "seconds": 4.51
-  },
-  "hall.ottoline.tobin": {
-    "take": "b117bbadd966",
-    "seconds": 4.85
+  "frog.follow": {
+    "take": "2a030547c9b2",
+    "seconds": 4.34
   }
 }

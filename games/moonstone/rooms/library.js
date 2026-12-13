@@ -6,6 +6,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { ShelfScene } from '../closeups/shelf.js';
 import { PaperScene } from '../closeups/papers.js';
 import { inWall, drawWallDecor } from '../../../engine/core/walldecor.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9, d: 6, wallH: 2.6, spawn: { x: 1.1, y: 4.8 } };
 const HALL = { x: 1.1, w: 1.2, h: 2.15 };
@@ -87,6 +88,7 @@ export const buildLibrary = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 2.2, y: 3.8,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('library'),
     hints: (room) => {
       if (room.game.flags.stairMended) return ['frog.lib.tower'];
       if (room.game.mod.powers.has('mend')) return ['frog.lib.rubble'];
@@ -120,7 +122,8 @@ function definition(sprites) {
       room.game.mod.inventory.add('recipeCard');
       const c = room.props.find(p => p.id === 'sealed-shelf').center;
       room.burst(c.x, c.y, 60);
-      room.speak('library.shelf.open');
+      // the card is shown as soon as the line is done, so the player knows what they are carrying
+      room.speakAll('library.shelf.open', () => room.game.push(new PaperScene({ line: 'library.recipe' }), c));
     },
   };
 }

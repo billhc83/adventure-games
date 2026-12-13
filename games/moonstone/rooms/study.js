@@ -9,6 +9,7 @@ import { ReplayScene } from '../closeups/replay.js';
 import { MendScene, drawNest } from '../closeups/mend.js';
 import { NoteScene } from '../closeups/note.js';
 import { PLACES, taken } from './pieces.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9.5, d: 5.6, wallH: 2.6, spawn: { x: 4.8, y: 0.9 } };
 const DOOR = { x: 4.8, y: 0.32 };
@@ -78,6 +79,7 @@ export const buildStudy = sprites => makeRoom(definition(sprites), () => {
     onUse: (room) => room.speak(room.game.flags.replaySeen ? 'study.bed.after' : 'study.bed'),
     onItem: (room, h, p) => {
       if (h.type !== 'powers' || h.id !== 'recall') return false;
+      room.game.flags.replaySeen = true;                  // on the cast, like the journal: leaving early loses nothing
       room.game.sound.play('recall');
       room.game.push(new ReplayScene(sprites), p.center);
       return true;
@@ -98,7 +100,6 @@ export const buildStudy = sprites => makeRoom(definition(sprites), () => {
     const f = room.game.flags;
     if (knows(room)) return room.speak('study.desk.after');
     if (!f.journalRead || !f.replaySeen) return room.speak('study.desk.faded');
-    f.mendHunt = true;                                    // looking at the broken nest is what wakes the hunt
     room.game.push(new MendScene(), p.center);
   }
   props.push(makeSprite({ id: 'desk', name: 'Desk', ...DESK, w: 1.65, d: 0.72, h: 0.95,
@@ -128,12 +129,13 @@ export const buildStudy = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.3, y: 1.5,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('study'),
     hints: (room) => {
       const f = room.game.flags;
       if (knows(room)) return ['frog.study.done'];
       if (!f.journalRead) return ['frog.study.journal'];
       if (!f.replaySeen) return ['frog.study.bed'];
-      if (!f.mendHunt || has(room, 'porcelain') && PLACES.every(id => taken(f, id))) return ['frog.study.desk'];
+      if (PLACES.every(id => taken(f, id))) return ['frog.study.desk'];
       return ['frog.study.away'];
     },
   }));
@@ -161,7 +163,6 @@ function definition(sprites) {
     },
     onResume(room, result) {
       if (result?.replay) {
-        room.game.flags.replaySeen = true;
         const c = room.props.find(p => p.id === 'bed').center;
         room.burst(c.x, c.y, 60, '200,140,255');
         return;

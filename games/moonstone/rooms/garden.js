@@ -9,6 +9,7 @@ import { rng } from '../../../engine/core/util.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { stonework, ivy, hedges, nightSky } from './outdoors.js';
 import { taken } from './pieces.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 11.5, d: 6, wallH: 2.6, spawn: { x: 5.75, y: 0.9 } };
 const WALL_H = 0.9;                                  // the garden wall is low: the night shows over it
@@ -236,11 +237,12 @@ export const buildGarden = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.9, y: 1.5,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('garden'),
     hints: (room) => {
       const f = room.game.flags;
       if (liningHint(f, 'wool')) return liningHint(f, 'wool');
       if (liningHint(f, 'straw')) return liningHint(f, 'straw');
-      if (f.mendHunt && !room.game.mod.powers.has('mend') && !(taken(f, 'greenhouse') && taken(f, 'well'))) return ['frog.garden.hunt'];
+      if (f.replaySeen && !room.game.mod.powers.has('mend') && !(taken(f, 'greenhouse') && taken(f, 'well'))) return ['frog.garden.hunt'];
       if (!f.canTaken && !has(room, 'wateringCan')) return ['frog.garden.can'];
       if (!room.game.mod.powers.has('bloom')) return ['frog.garden.1', 'frog.garden.2'];
       if (!f.vinesGrown || !f.wellUncovered) return ['frog.garden.bloom'];

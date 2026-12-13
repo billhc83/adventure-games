@@ -13,6 +13,7 @@ import { PLACES, taken } from './pieces.js';
 import { NestScene } from '../closeups/nest.js';
 import { lined } from './pickup.js';
 import { TOBIN, makeTobin, benchMemory } from './tobin.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 11, d: 5.2, wallH: 2.6, spawn: { x: 5.5, y: 0.9 } };
 const KITCHEN = { x: 1.25, w: 1.5, h: 2.15 }, POTION = { x: 3.2, w: 1.45, h: 2.1 }, GATE = { x: 5.9, w: 2.1, h: 1.75 }, MUSIC = { x: 9.35, w: 1.65, h: 2.15 };
@@ -302,10 +303,11 @@ export const buildCourtyard = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.6, y: 1.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('courtyard'),
     hints: (room) => {
       const f = room.game.flags, bag = room.game.mod.inventory;
       if (f.owlMet && !f.nestBuilt) return [!f.birdAsked ? 'frog.court.bird' : lined(f) ? 'frog.court.nest' : 'frog.court.oldnest'];
-      if (f.mendHunt && !room.game.mod.powers.has('mend')) return [PLACES.every(id => taken(f, id)) ? 'frog.hunt.back' : 'frog.court.hunt'];
+      if (f.replaySeen && !room.game.mod.powers.has('mend')) return [PLACES.every(id => taken(f, id)) ? 'frog.hunt.back' : 'frog.court.hunt'];
       if (bag.has('studyKey')) return ['frog.court.study'];
       if (!room.game.mod.powers.has('bloom')) return ['frog.court.1', 'frog.court.2', 'frog.court.3'];
       if (!f.wellKeyTaken) return ['frog.court.owl'];

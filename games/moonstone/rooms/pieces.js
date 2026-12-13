@@ -1,5 +1,5 @@
 // The hunt for the broken china nest. A piece lies where Willow tried to sleep it: the greenhouse, the well, the
-// kitchen and the archive. Nothing shows until the nest has been looked at in the study; then each place glints,
+// kitchen and the archive. Nothing shows until the replay at her bed has shown where they fell; then each place glints,
 // and the right spell brings its piece out.
 import { makeFlat, stamp } from '../../../engine/core/props.js';
 import { toScreen } from '../../../engine/core/proj.js';
@@ -9,18 +9,28 @@ export const SPELL = { greenhouse: 'bloom', well: 'flow', kitchen: 'kindle', arc
 const BURST = { greenhouse: '140,255,170', well: '150,210,255', kitchen: '255,150,90', archive: '200,140,255' };
 
 export const taken = (flags, place) => !!flags[`shard-${place}`];
-const hunting = (flags, place) => !!flags.mendHunt && !flags[`shardOut-${place}`];
+const hunting = (flags, place) => !!flags.replaySeen && !flags[`shardOut-${place}`];
 
 // Button's hint while this room's piece is still to be had, or nothing.
-export const huntHint = (flags, place) => flags.mendHunt && !taken(flags, place) ? [`frog.hunt.${place}`] : null;
+export const huntHint = (flags, place) => flags.replaySeen && !taken(flags, place) ? [`frog.hunt.${place}`] : null;
 
+// Big enough to be seen from across the room: a gold glow that never goes out, with stars turning round it.
+function star(ctx, x, y, r) {
+  ctx.beginPath(); ctx.moveTo(x, y - r);
+  for (const [px, py] of [[r, 0], [0, r], [-r, 0], [0, -r]]) ctx.quadraticCurveTo(x, y, x + px, y + py);
+  ctx.fill();
+}
 function glint(ctx, at, t) {
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-  for (const [dx, dy, lag] of [[0, 0, 0], [-19, 7, 2.1], [17, -6, 4.2]]) {
-    const s = Math.max(0, Math.sin(t * 2.4 + lag)) * 9;
-    ctx.strokeStyle = 'rgba(235,245,255,.95)'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(at.x + dx - s, at.y + dy); ctx.lineTo(at.x + dx + s, at.y + dy);
-    ctx.moveTo(at.x + dx, at.y + dy - s); ctx.lineTo(at.x + dx, at.y + dy + s); ctx.stroke();
+  const beat = .5 + .5 * Math.sin(t * 3), r = 48 + beat * 14;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const glow = ctx.createRadialGradient(at.x, at.y, 0, at.x, at.y, r);
+  glow.addColorStop(0, `rgba(255,225,130,${.6 + beat * .25})`); glow.addColorStop(1, 'rgba(255,200,80,0)');
+  ctx.fillStyle = glow; ctx.fillRect(at.x - r, at.y - r, r * 2, r * 2);
+  ctx.fillStyle = '#fff6cc';
+  star(ctx, at.x, at.y, 15 + beat * 9);
+  for (let i = 0; i < 3; i++) {
+    const a = t * 1.3 + i * 2.1;
+    star(ctx, at.x + Math.cos(a) * 30, at.y + Math.sin(a) * 18, 6 + 4 * Math.abs(Math.sin(t * 2.7 + i)));
   }
   ctx.restore();
 }

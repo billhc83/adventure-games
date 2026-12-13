@@ -7,6 +7,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { ITEMS } from '../items.js';
 import { BOARDS, floor } from './towerlook.js';
 import { lining, liningHint } from './pickup.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 8.5, d: 5, wallH: 2.6, spawn: { x: 4.2, y: 0.9 } };
 const DOOR = { x: 4.2, y: 0.32 }, POST = { x: 2.6, y: 4.1 }, NEST = { x: 6.3, y: 3.6 };
@@ -145,6 +146,7 @@ export const buildRafters = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 2.2, y: 1.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('rafters'),
     hints: (room) => {
       const f = room.game.flags, bag = room.game.mod.inventory;
       if (!f.nestFound) return ['frog.rafters.post'];

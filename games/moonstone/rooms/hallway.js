@@ -4,6 +4,7 @@ import { makeRoom } from '../../../engine/core/room.js';
 import { inWall } from '../../../engine/core/walldecor.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { PortraitScene } from '../closeups/portrait.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9, d: 6, wallH: 2.6, spawn: { x: 1.2, y: 4.8 } };
 const BEDROOM = { x: 1.2, w: 1.3, h: 2.2 }, TOWER = { x: 4.7, w: 1.35, h: 2.25 }, COURT = { x: 7.5, w: 1.6, h: 2.3 };
@@ -82,6 +83,7 @@ export const buildHallway = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 2.2, y: 3.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('hallway'),
     hints: (room) => room.game.mod.inventory.has('spectacles') ? ['frog.hall.specs']
       : room.game.flags.courtyardOpen ? ['frog.hall.open']
       : room.game.mod.inventory.has('gardenKey') ? ['frog.hall.key'] : ['frog.hall.1', 'frog.hall.2', 'frog.hall.3'],

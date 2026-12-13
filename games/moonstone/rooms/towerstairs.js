@@ -4,6 +4,7 @@ import { makeSprite, makeWallSpot, stamp } from '../../../engine/core/props.js';
 import { makeRoom } from '../../../engine/core/room.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { STONE, floor } from './towerlook.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 8.5, d: 5, wallH: 2.6, spawn: { x: 4.2, y: 0.9 } };
 const DOOR = { x: 4.2, y: 0.32 }, STAIR = { x: 5.3, y: 4.0 };
@@ -46,6 +47,7 @@ export const buildTowerStairs = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 2.4, y: 1.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('towerstairs'),
     hints: (room) => [room.game.flags.stairGrown ? 'frog.tower.up' : 'frog.tower.stair'],
   }));
 

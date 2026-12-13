@@ -9,6 +9,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { BloomScene } from '../closeups/bloom.js';
 import { stonework, nightSky } from './outdoors.js';
 import { hide, huntHint } from './pieces.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 10, d: 6, wallH: 2.6, spawn: { x: 5, y: 0.9 } };
 const DOOR = { x: 5, y: 0.32 };
@@ -211,6 +212,7 @@ export const buildGreenhouse = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.4, y: 1.5,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('greenhouse'),
     hints: (room) => {
       const f = room.game.flags;
       if (huntHint(f, 'greenhouse')) return huntHint(f, 'greenhouse');

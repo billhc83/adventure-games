@@ -9,6 +9,7 @@ import { RecallScene } from '../closeups/recall.js';
 import { NoteScene } from '../closeups/note.js';
 import { hide, huntHint } from './pieces.js';
 import { makeLibrarian, makeRegister, greet } from './librarian.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 9.5, d: 5.6, wallH: 2.6, spawn: { x: 4.6, y: 0.9 } };
 const DOOR = { x: 4.6, y: 0.32 };
@@ -212,6 +213,7 @@ export const buildArchive = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.6, y: 1.4,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('archive'),
     hints: (room) => {
       const f = room.game.flags, hints = [];
       if (huntHint(f, 'archive')) return huntHint(f, 'archive');

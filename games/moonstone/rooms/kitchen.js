@@ -7,8 +7,8 @@ import { rng } from '../../../engine/core/util.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { KindleScene } from '../closeups/kindle.js';
 import { NoteScene } from '../closeups/note.js';
-import { PaperScene } from '../closeups/papers.js';
 import { hide, huntHint } from './pieces.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 10, d: 5.6, wallH: 2.6, spawn: { x: 5, y: 0.9 } };
 const DOOR = { x: 5, y: 0.32 };
@@ -115,7 +115,6 @@ export const buildKitchen = sprites => makeRoom(definition(sprites), () => {
     },
     onItem: (room, h) => {
       if (h.type !== 'inventory') return false;
-      if (h.id === 'recipeCard') { room.game.push(new PaperScene({ line: 'library.recipe' }), stove.center); return true; }
       if (room.game.flags.stoveLit) return false;
       if (h.id === 'sage') { added(room, 'stoveSage', 'sage', 'kitchen.stove.sage'); return true; }
       if (h.id === 'coldWater') { added(room, 'stoveWater', 'coldWater', 'kitchen.stove.water'); return true; }
@@ -170,6 +169,7 @@ export const buildKitchen = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 4.0, y: 1.6,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('kitchen'),
     hints: (room) => {
       const f = room.game.flags;
       if (huntHint(f, 'kitchen')) return huntHint(f, 'kitchen');

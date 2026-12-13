@@ -7,6 +7,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { ClockScene, drawDial } from '../closeups/clock.js';
 import { Cutscene } from '../../../engine/core/cutscene.js';
 import { STONE, floor } from './towerlook.js';
+import { leadFrom } from './follow.js';
 
 const ROOM = { w: 10, d: 5.6, wallH: 2.6, spawn: { x: 5, y: 0.9 } };
 const DOOR = { x: 5, y: 0.32 }, GEARS = { x: 1.9, y: 4.5 }, LIFT = { x: 8.2, y: 4.0 }, CRADLE = { x: 4.9, y: 2.9 };
@@ -157,6 +158,7 @@ export const buildClockRoom = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.2, y: 1.5,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('clockroom'),
     hints: (room) => {
       const f = room.game.flags, bag = room.game.mod.inventory;
       if (f.ended) return ['frog.end'];

@@ -8,6 +8,7 @@ import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { LockScene } from '../../../engine/mechanics/lock/index.js';
 import { NoteScene } from '../closeups/note.js';
 import { PaintingScene } from '../closeups/painting.js';
+import { leadFrom } from './follow.js';
 
 // What the note on the desk asks for: four flames (two sconces here, two candles on the furniture), the one
 // moon in the window, and seven stars on the walls. The chest code is those counts.
@@ -125,6 +126,7 @@ export const buildBedroom = sprites => makeRoom(definition(sprites), () => {
   props.push(makeCompanion(sprites.frog, {
     id: 'frog', name: 'Button', x: 3.1, y: 1.5,
     reactions: { powers: 'frog.spell', inventory: 'frog.item' },
+    lead: leadFrom('bedroom'),
     hints: (room) => {
       if (room.game.flags.doorFree) return ['frog.free.1', 'frog.free.2'];
       if (room.game.mod.powers.has('loosen')) return ['frog.loosen.1', 'frog.loosen.2'];
