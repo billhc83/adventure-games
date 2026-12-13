@@ -44,7 +44,8 @@ export async function boot(manifest, canvas) {
   const settings = { muted: false, ...storage.read(settingsKey) };
   game.mute(settings.muted);
   // A phone goes full screen at the first tap, unless the player has left it from a menu.
-  if (touch && canFill) addEventListener('pointerup', () => { if (settings.full !== false) fill(); });
+  // Browsers differ over which part of a tap may ask for it (Firefox is pickier than Chrome), so each one asks.
+  if (touch && canFill) for (const e of ['pointerup', 'touchend', 'click']) addEventListener(e, () => { if (settings.full !== false) fill(); });
   let room = null, saveKey = null, written = null, since = 0;   // saveKey: the slot being played
 
   // Rooms are built again on every visit: anything that must last is in game.state.
