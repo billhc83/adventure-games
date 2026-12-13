@@ -1,0 +1,15 @@
+{
+ "size": 341,
+ "dirs": 1,
+ "height": 0.8799999952316284,
+ "footprint": [
+  1.244,
+  0.646,
+  0.88
+ ],
+ "ppu": 213.125,
+ "elevation": 50.0,
+ "anchorX": 170.5,
+ "anchorY": 209.9543034825598,
+ "placeholder": true
+}

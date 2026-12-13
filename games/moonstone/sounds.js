@@ -1,0 +1,61 @@
+// Every sound this game wants, as a request to the sound model. The names are the ones the engine asks for
+// (step, lock-turn, page...) plus this game's own. Run `node tools/sounds/make.mjs moonstone` after a change.
+const loop = (prompt, volume) => ({ prompt, seconds: 24, loop: true, volume });
+const once = (seconds, prompt, volume = .6) => ({ prompt, seconds, volume });
+
+export default {
+  'amb-bedroom': loop('quiet bedroom at night in an old stone tower, very soft wind outside the window, faint candle flicker, a distant owl, calm, no voices, no music', .25),
+  'amb-hallway': loop('quiet upstairs hallway of an old stone school at night, slow grandfather clock ticking, faint draught, distant wooden creaks, calm, no voices, no music', .25),
+  'amb-library': loop('quiet old library at night, very faint whispering pages rustling, a soft fire crackle, old wood settling, calm, no voices, no music', .25),
+  'amb-courtyard': loop('quiet stone courtyard outdoors at night, soft breeze through hedges, a few crickets, a distant owl hoot, faint glassy chime, no voices, no water, no music', .25),
+  'amb-garden': loop('quiet walled garden at night, crickets and a few frogs, soft wind in leaves, a faint chime like glass, no voices, no water, no music', .25),
+  'amb-greenhouse': loop('inside a warm glass greenhouse at night, slow water drips, faint leaf rustle, muffled crickets outside, calm, no voices, no music', .25),
+  'amb-cellar': loop('underground stone cellar beside an old well, slow echoing water drips, faint cold draught, calm, no voices, no music', .25),
+  'amb-kitchen': loop('large old stone kitchen at night, a ticking clock, a dripping tap, faint creaks of copper pans, calm, no voices, no music', .25),
+  'amb-boiler': loop('underground boiler room, deep low hum of pipes, occasional metal ticks and clanks, calm, no voices, no music', .25),
+  'amb-archive': loop('dusty old archive room at night, very soft air, occasional paper settling and faint wood creak, one low distant humming note, calm, no voices, no music', .25),
+  'amb-study': loop('a quiet warm bedroom study at night, a slow mantel clock ticking, faint fire settling in a grate, calm, no voices, no music', .25),
+  'amb-tower': loop('inside an old stone clock tower stairwell at night, hollow air, faint wind, distant creaking wood, calm, no voices, no music', .25),
+  'amb-clock': loop('inside a clock tower mechanism room at night, soft wind, occasional metal creaks and drips of water, calm, no voices, no music', .25),
+  'amb-rafters': loop('a quiet wooden attic loft at night, wind against roof slates, beams creaking, very soft, no voices, no music', .25),
+  'bell': once(3, 'one single deep clear church tower bell stroke ringing out and fading', .65),
+  'gears': once(3, 'large old wooden and brass clockwork gears grinding into motion, then steady ticking', .55),
+  'drain': once(3, 'water gurgling and draining away down a stone shaft', .55),
+  'chirp': once(1, 'a tiny songbird chirping twice, bright and close', .5),
+  'hoot': once(2, 'one deep soft owl hoot, close', .55),
+  'snore': once(2, 'one soft gentle snore from a sleeping old lady, small and comical, close', .5),
+  'rustle': once(1, 'soft rustle of straw and dry grass being patted into place', .5),
+  'ending': once(8, 'warm magical orchestral swell with bells and harp, a gentle happy ending', .55),
+  'shard': once(1, 'one small clear porcelain clink with a soft magical shimmer', .55),
+  'mend': once(3, 'broken china pieces drawing together, rising crystalline chimes ending in one warm bright bell', .6),
+  'wax-melt': once(3, 'thick wax softening and melting, soft wet drips and a gentle hiss, then a small latch click', .6),
+  'recall': once(3, 'a shimmering reversed bell swell, dreamy and magical, like a memory returning', .55),
+  'candle': once(1, 'one soft puff of breath and a small candle flame catching', .55),
+  'stove-light': once(3, 'a fire suddenly catching in an iron stove, a soft whoosh then crackling', .6),
+  'steam': once(3, 'a burst of steam hissing through copper pipes with a gentle clank', .5),
+  'stone-turn': once(2, 'one heavy stone block turning and grinding on stone, then a soft thud', .5),
+  'pour': once(3, 'water pouring from a watering can onto soil, gentle splashing and soaking', .55),
+  'leaf-note': once(1, 'one single clear soft marimba note, warm and short, no melody', .6),
+  'gate': once(2, 'small iron garden gate squeaking open and clicking shut', .5),
+  'grow': once(3, 'vines and leaves growing very fast, creaking stems and rustling, then a soft magical chime', .6),
+  'book-push': once(1, 'one heavy old book sliding into a wooden shelf with a soft thud', .5),
+  'shelf-open': once(3, 'wooden mechanism clicking and grinding, a small secret drawer sliding open, gentle magical chime', .6),
+  'door': once(2, 'old wooden door latch clicking and the door creaking open', .5),
+  'amb-town': loop('peaceful village at night heard from a rooftop, gentle breeze, crickets, faint magical shimmering chimes, no voices, no music', .3),
+
+  'step': once(4, 'slow soft footsteps of a child in shoes on a creaky wooden floor, close, no wind', .4),
+  'select': once(1, 'soft short magical chime, a single glassy tick', .35),
+  'powers-miss': once(2, 'small magic spell fizzling out, soft sparkly puff'),
+  'page': once(2, 'one old book page turning, crisp paper'),
+  'paper': once(2, 'a small sheet of parchment picked up and unfolded'),
+  'line': once(1, 'short quick quill pen scratch on parchment, one stroke'),
+  'learn': once(3, 'warm magical sparkle swelling into a gentle bell chime, a spell learned'),
+  'lock-turn': once(1, 'single brass combination lock wheel clicking one notch'),
+  'lock-stuck': once(2, 'metal padlock rattling, pulled but not opening'),
+  'lock-open': once(3, 'brass padlock snapping open with a solid click, then an old wooden chest lid creaking open'),
+  'shatter': once(3, 'crystal crust cracking and crumbling into tiny tinkling glass shards, magical'),
+  'croak': once(1, 'one cute small frog croak, ribbit, close up'),
+};
+
+// Which take to use, for any sound where it is not the first. Listen on tools/sounds/samples/moonstone/index.html.
+export const PICKS = {};

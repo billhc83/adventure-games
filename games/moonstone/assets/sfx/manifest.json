@@ -1,0 +1,202 @@
+{
+  "amb-bedroom": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-hallway": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-library": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-courtyard": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-garden": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-greenhouse": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-cellar": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-kitchen": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-boiler": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-archive": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-study": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-tower": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-clock": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "amb-rafters": {
+    "take": 1,
+    "volume": 0.25
+  },
+  "bell": {
+    "take": 1,
+    "volume": 0.65
+  },
+  "gears": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "drain": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "chirp": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "hoot": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "snore": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "rustle": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "ending": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "shard": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "mend": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "wax-melt": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "recall": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "candle": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "stove-light": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "steam": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "stone-turn": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "pour": {
+    "take": 1,
+    "volume": 0.55
+  },
+  "leaf-note": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "gate": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "grow": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "book-push": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "shelf-open": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "door": {
+    "take": 1,
+    "volume": 0.5
+  },
+  "amb-town": {
+    "take": 1,
+    "volume": 0.3
+  },
+  "step": {
+    "take": 1,
+    "volume": 0.4
+  },
+  "select": {
+    "take": 1,
+    "volume": 0.35
+  },
+  "powers-miss": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "page": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "paper": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "line": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "learn": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "lock-turn": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "lock-stuck": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "lock-open": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "shatter": {
+    "take": 1,
+    "volume": 0.6
+  },
+  "croak": {
+    "take": 1,
+    "volume": 0.6
+  }
+}
