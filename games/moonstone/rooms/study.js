@@ -1,4 +1,4 @@
-// The Headmistress's Study, behind the potion room door: her empty bed, her sleep journal, and on the desk the
+// The Headmistress's Study, behind the study door off the Fountain Court: her empty bed, her sleep journal, and on the desk the
 // broken china nest that has to be made whole before her Mend page can be read.
 import { makeSprite, stamp } from '../../../engine/core/props.js';
 import { makeRoom } from '../../../engine/core/room.js';

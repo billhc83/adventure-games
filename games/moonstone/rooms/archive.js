@@ -1,4 +1,4 @@
-// The Archive, behind the music room doors off the Fountain Court: the Librarian at their desk, two cabinets sealed with wax, Willow's fourth
+// The Archive, behind the archive doors off the Fountain Court: the Librarian at their desk, two cabinets sealed with wax, Willow's fourth
 // nest (far too dusty) with a footprint beside it, and the Recall pedestal that the matching slipper wakes.
 import { makeSprite, makeFlat, stamp } from '../../../engine/core/props.js';
 import { makeRoom } from '../../../engine/core/room.js';

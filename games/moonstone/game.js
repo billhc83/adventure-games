@@ -109,7 +109,7 @@ export default {
     sealedShelf: 'sealed-shelf', libraryShelf: 'library-bookshelf', globe: 'globe', readingDesk: 'reading-desk', readingChair: 'reading-chair', ladder: 'rolling-ladder', stairDoor: 'stair-door',
     stairRubble: 'stair-rubble', star: 'wall-star', flame: 'sconce-flame', deskNote: 'desk-note', noteDesk: 'note-desk', noteChair: 'note-chair', noteLadder: 'note-ladder', noteShelf: 'note-shelf',
     moss: 'shelf-moss', drawer: 'shelf-drawer',
-    doorKitchen: 'door-kitchen', doorPotion: 'door-potion', doorMusic: 'door-music', gardenGate: 'garden-gate',
+    doorKitchen: 'door-kitchen', doorStudy: 'door-study', doorArchive: 'door-archive', gardenGate: 'garden-gate',
     fountain: 'fountain', stoneBench: 'stone-bench', gemStatue: 'gem-statue', tobin: 'tobin', tobinTended: 'tobin-tended', keeperOttoline: 'keeper-ottoline', keeperAgnes: 'keeper-agnes', keepersBook: 'keepers-book', librarian: 'librarian', librarianFreed: 'librarian-freed', librarianAsleep: 'librarian-asleep', keepersRegister: 'keepers-register', hallStep: 'hall-step',
     gateStep: 'gate-step', pottingShed: 'potting-shed', trellis: 'trellis', trellisVines: 'trellis-vines', bucket: 'bucket', wateringCan: 'watering-can',
     washingLine: 'washing-line', roseArch: 'rose-arch', roseBud: 'rose-bud', roseBloom: 'rose-bloom', well: 'well', wellVines: 'well-vines',

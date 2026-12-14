@@ -152,28 +152,28 @@
     "seconds": 5.71
   },
   "owl.first": {
-    "take": "5126c81fb27f",
-    "seconds": 15.19
+    "take": "dace29c504db",
+    "seconds": 13.44
   },
   "owl.again": {
-    "take": "49c802aeb5dc",
-    "seconds": 4.85
+    "take": "bf2ab1ffc6be",
+    "seconds": 4.9
   },
   "owl.cold": {
-    "take": "8d6fb266273e",
-    "seconds": 5.76
+    "take": "6f76b339d0f2",
+    "seconds": 5.16
   },
   "owl.swap": {
-    "take": "d09947c55f7e",
-    "seconds": 10.34
+    "take": "95b066766f9f",
+    "seconds": 10.15
   },
   "owl.sat": {
-    "take": "062bd91dac35",
-    "seconds": 10.03
+    "take": "9cf8c5e4bb72",
+    "seconds": 9.6
   },
   "owl.happy": {
-    "take": "2a166314c3ff",
-    "seconds": 4.3
+    "take": "512aac30b28c",
+    "seconds": 2.47
   },
   "court.bath": {
     "take": "f7d1efaf4387",
@@ -284,8 +284,8 @@
     "seconds": 6.96
   },
   "end.glow.2": {
-    "take": "0b8ab1cc5880",
-    "seconds": 6.05
+    "take": "62451b17df35",
+    "seconds": 5.88
   },
   "end.glow.3": {
     "take": "6946b2a4ca71",
@@ -295,101 +295,105 @@
     "take": "2de850cc6110",
     "seconds": 3.6
   },
+  "frog.follow": {
+    "take": "7cc2045c4b91",
+    "seconds": 4.44
+  },
   "frog.lib.rubble": {
-    "take": "c3705788dab6",
-    "seconds": 6.31
+    "take": "fcdcd7a6c670",
+    "seconds": 6.38
   },
   "frog.lib.tower": {
-    "take": "78f6476c85e4",
-    "seconds": 4.61
-  },
-  "frog.tower.stair": {
-    "take": "107e3065da3b",
-    "seconds": 6.12
-  },
-  "frog.tower.up": {
-    "take": "49ca79aa0647",
-    "seconds": 4.01
-  },
-  "frog.clockroom.gears": {
-    "take": "e18e886c139a",
-    "seconds": 4.37
-  },
-  "frog.clockroom.lift": {
-    "take": "0108b58be28c",
-    "seconds": 5.5
-  },
-  "frog.clockroom.clock": {
-    "take": "2e87b09085d6",
-    "seconds": 5.23
-  },
-  "frog.clockroom.up": {
-    "take": "b6367f382331",
-    "seconds": 3.79
-  },
-  "frog.clockroom.stone": {
-    "take": "649586fce1a0",
-    "seconds": 4.13
-  },
-  "frog.clockroom.mend": {
-    "take": "c93df7da24c6",
-    "seconds": 5.18
-  },
-  "frog.end": {
-    "take": "4e7c092652cc",
-    "seconds": 3.89
-  },
-  "frog.rafters.post": {
-    "take": "895f4b3027dc",
-    "seconds": 4.73
-  },
-  "frog.rafters.owl": {
-    "take": "6463f0ef6595",
-    "seconds": 4.7
-  },
-  "frog.rafters.egg": {
-    "take": "cf9b5d14fbf3",
-    "seconds": 4.49
-  },
-  "frog.rafters.pebble": {
-    "take": "7e96d199ad39",
-    "seconds": 4.92
-  },
-  "frog.rafters.warm": {
-    "take": "a245521396b4",
-    "seconds": 5.47
-  },
-  "frog.rafters.down": {
-    "take": "586a24ab9618",
-    "seconds": 3.84
-  },
-  "frog.court.bird": {
-    "take": "dc095e42abbc",
-    "seconds": 4.18
-  },
-  "frog.court.oldnest": {
-    "take": "5bab178b2b76",
-    "seconds": 4.1
-  },
-  "frog.court.nest": {
-    "take": "6e9e0f693ca2",
-    "seconds": 5.11
-  },
-  "frog.lining.straw": {
-    "take": "979bd73f05de",
-    "seconds": 5.42
-  },
-  "frog.lining.moss": {
-    "take": "bfa6ab6a4e4b",
+    "take": "3cae930a5476",
     "seconds": 4.68
   },
-  "frog.lining.wool": {
-    "take": "e72e3ba557fb",
+  "frog.tower.stair": {
+    "take": "935a0e186705",
+    "seconds": 6.26
+  },
+  "frog.tower.up": {
+    "take": "ae2e2b875158",
+    "seconds": 4.15
+  },
+  "frog.clockroom.gears": {
+    "take": "17e544a9d213",
+    "seconds": 4.51
+  },
+  "frog.clockroom.lift": {
+    "take": "227ca793d0f8",
+    "seconds": 5.66
+  },
+  "frog.clockroom.clock": {
+    "take": "17e4a0d27ea3",
+    "seconds": 5.35
+  },
+  "frog.clockroom.up": {
+    "take": "beec23a90e4e",
+    "seconds": 3.89
+  },
+  "frog.clockroom.stone": {
+    "take": "d4e99a1e9117",
     "seconds": 4.25
   },
+  "frog.clockroom.mend": {
+    "take": "ecbd31f78551",
+    "seconds": 5.33
+  },
+  "frog.end": {
+    "take": "c904ee040076",
+    "seconds": 4.03
+  },
+  "frog.rafters.post": {
+    "take": "3358aa254c15",
+    "seconds": 4.85
+  },
+  "frog.rafters.owl": {
+    "take": "4ed35ab50ed2",
+    "seconds": 4.85
+  },
+  "frog.rafters.egg": {
+    "take": "4a3417353c05",
+    "seconds": 4.61
+  },
+  "frog.rafters.pebble": {
+    "take": "15553e31339f",
+    "seconds": 5.02
+  },
+  "frog.rafters.warm": {
+    "take": "31b9e5ef6d99",
+    "seconds": 5.62
+  },
+  "frog.rafters.down": {
+    "take": "6ad2c8fae72d",
+    "seconds": 4.01
+  },
+  "frog.court.bird": {
+    "take": "df92e65d12fe",
+    "seconds": 4.25
+  },
+  "frog.court.oldnest": {
+    "take": "105c8b611f70",
+    "seconds": 4.22
+  },
+  "frog.court.nest": {
+    "take": "a230e318df2b",
+    "seconds": 5.26
+  },
+  "frog.lining.straw": {
+    "take": "4114d87592e0",
+    "seconds": 5.57
+  },
+  "frog.lining.moss": {
+    "take": "7e6c0685bbd9",
+    "seconds": 4.82
+  },
+  "frog.lining.wool": {
+    "take": "2fbf7370902f",
+    "seconds": 4.39
+  },
   "frog.lining.feather": {
-    "take": "4dec29626733",
-    "seconds": 3.96
+    "take": "50624d6aa220",
+    "seconds": 4.03
   },
   "item.miss": {
     "take": "6f97d141bb6f",
@@ -479,18 +483,6 @@
     "take": "d52beecf8406",
     "seconds": 6.17
   },
-  "court.potion": {
-    "take": "aedc447b00d5",
-    "seconds": 8.28
-  },
-  "court.potion.open": {
-    "take": "73eeb734937d",
-    "seconds": 6.77
-  },
-  "court.music": {
-    "take": "8bcc6baf6be9",
-    "seconds": 7.78
-  },
   "court.music.open": {
     "take": "4d8c11c27057",
     "seconds": 4.51
@@ -500,156 +492,156 @@
     "seconds": 5.66
   },
   "court.pip.thaw": {
-    "take": "6b0626d3cf7d",
-    "seconds": 13.56
+    "take": "f43fbfc99756",
+    "seconds": 14.28
   },
   "court.kitchen.open": {
-    "take": "438c7686c1e1",
+    "take": "5762f908df38",
     "seconds": 6.58
   },
   "tobin.hello": {
-    "take": "f2c9b587a93e",
-    "seconds": 6.14
+    "take": "a29c971e0c12",
+    "seconds": 4.8
   },
   "tobin.keeper": {
-    "take": "351d578ed1fb",
-    "seconds": 6.94
+    "take": "211d222991e2",
+    "seconds": 5.47
   },
   "tobin.owl": {
-    "take": "28f0f153398d",
-    "seconds": 7.87
+    "take": "4844931c3372",
+    "seconds": 6.19
   },
   "tobin.bench": {
-    "take": "ca0bbbf5e3fc",
-    "seconds": 5.74
+    "take": "830821fe5709",
+    "seconds": 5.28
   },
   "tobin.flow": {
-    "take": "ee4faa28a6ef",
-    "seconds": 6.89
+    "take": "328874f0be8b",
+    "seconds": 4.61
   },
   "tobin.painting": {
-    "take": "fd6b736c9239",
-    "seconds": 6.17
+    "take": "fcdb5ed043d4",
+    "seconds": 5.23
   },
   "tobin.stone": {
-    "take": "e1658dee2f2c",
-    "seconds": 4.82
+    "take": "4de1b28df9cc",
+    "seconds": 4.3
   },
   "tobin.idle": {
-    "take": "0c07cb4349e3",
-    "seconds": 5.76
+    "take": "59e1a65566b9",
+    "seconds": 4.37
   },
   "tobin.spell.loosen": {
-    "take": "3a3462b8d91a",
-    "seconds": 3.62
+    "take": "d5f8ce0c39ad",
+    "seconds": 2.4
   },
   "tobin.spell.bloom": {
-    "take": "ec980af095b4",
-    "seconds": 2.5
+    "take": "746e55154e38",
+    "seconds": 1.18
   },
   "tobin.spell.flow": {
     "take": "9a0400540c67",
     "seconds": 7.08
   },
   "tobin.spell.kindle": {
-    "take": "2acc80ef38e4",
-    "seconds": 6.62
+    "take": "db5e82b7a355",
+    "seconds": 4.73
   },
   "tobin.spell.mend": {
-    "take": "54f900d0ce4c",
-    "seconds": 3.43
+    "take": "29e8b950fdd2",
+    "seconds": 1.97
   },
   "tobin.memory": {
-    "take": "9d03001dc2d6",
-    "seconds": 6.94
+    "take": "31bbf200c82c",
+    "seconds": 5.42
   },
   "tobin.pip": {
-    "take": "fd0733bf1a8f",
-    "seconds": 3.6
+    "take": "9ae82d966583",
+    "seconds": 3
   },
   "tobin.librarian": {
-    "take": "fd3b5dc511c6",
-    "seconds": 5.62
+    "take": "2fe5a7f883a0",
+    "seconds": 4.08
   },
   "tobin.stairs": {
-    "take": "6c4ae0588e6f",
-    "seconds": 4.15
+    "take": "6ae22d7ea746",
+    "seconds": 3.34
   },
   "frog.court.tobin": {
-    "take": "2f1466e7d89f",
-    "seconds": 5.52
+    "take": "a97fa326cff2",
+    "seconds": 5.66
   },
   "librarian.hello": {
-    "take": "adee6309ac2a",
+    "take": "4815e8cc3b01",
     "seconds": 5.5
   },
   "librarian.furniture": {
-    "take": "aa1cef7f875a",
-    "seconds": 3.26
+    "take": "a9d0fd3b8d29",
+    "seconds": 3.41
   },
   "librarian.moon": {
-    "take": "e7be9d8bd093",
-    "seconds": 3.94
+    "take": "eaaf2d8ee80b",
+    "seconds": 4.1
   },
   "librarian.cold": {
-    "take": "2442eeec55fc",
-    "seconds": 5.16
+    "take": "f8baef105ead",
+    "seconds": 5.09
   },
   "librarian.spectacles": {
-    "take": "cb24b2c5c012",
-    "seconds": 4.92
+    "take": "ff253a5e1841",
+    "seconds": 4.94
   },
   "librarian.recall": {
-    "take": "bd80ffadb6ec",
-    "seconds": 4.39
+    "take": "fa5f0df9fcc0",
+    "seconds": 4.42
   },
   "librarian.painting": {
-    "take": "7f45bc11f5f1",
-    "seconds": 5.69
+    "take": "b310d97527af",
+    "seconds": 6.1
   },
   "librarian.stone": {
-    "take": "6808106a034c",
-    "seconds": 4.73
+    "take": "e74d93b29dc8",
+    "seconds": 4.85
   },
   "librarian.tobin": {
-    "take": "7757d7e4f1a8",
-    "seconds": 4.32
+    "take": "2ea20b752327",
+    "seconds": 4.61
   },
   "librarian.cinnamon": {
-    "take": "895795e14ab8",
-    "seconds": 3.53
+    "take": "74c10c5fd9b4",
+    "seconds": 3.74
   },
   "librarian.fireflies": {
-    "take": "f0e1a0b1395b",
-    "seconds": 4.51
+    "take": "773680fc80ef",
+    "seconds": 4.7
   },
   "librarian.idle": {
-    "take": "cedf4985ead2",
-    "seconds": 3.6
+    "take": "d94272abfee7",
+    "seconds": 3.77
   },
   "librarian.idle.free": {
-    "take": "55516110a7a4",
-    "seconds": 3.86
+    "take": "3be3024f8443",
+    "seconds": 3.98
   },
   "frog.archive.librarian": {
-    "take": "3926809bf37b",
-    "seconds": 5.78
+    "take": "84874237b01a",
+    "seconds": 5.93
   },
   "librarian.spell.flow": {
-    "take": "ebb22ba0faf3",
-    "seconds": 2.28
+    "take": "ee1fdbea31c2",
+    "seconds": 2.45
   },
   "librarian.spell.kindle": {
-    "take": "53e51ddd8819",
-    "seconds": 3.17
+    "take": "c8fd71e14aef",
+    "seconds": 3.38
   },
   "librarian.spell.mend": {
-    "take": "1ff2fffab8d8",
-    "seconds": 4.49
+    "take": "07d797384ec5",
+    "seconds": 4.56
   },
   "librarian.spell.recall": {
-    "take": "5d52f46d74d8",
-    "seconds": 5.38
+    "take": "2aa39527e231",
+    "seconds": 5.86
   },
   "archive.register": {
     "take": "56aca9e42e91",
@@ -912,16 +904,16 @@
     "seconds": 8.45
   },
   "well.lesson": {
-    "take": "f83b2a0662fb",
-    "seconds": 6.58
+    "take": "97ea5839beee",
+    "seconds": 7.08
   },
   "well.learned": {
-    "take": "4be1ec5f7680",
-    "seconds": 6.02
+    "take": "ace97b4408b7",
+    "seconds": 6.26
   },
   "well.sprite.after": {
-    "take": "bc31ec64889c",
-    "seconds": 4.49
+    "take": "bc887d645286",
+    "seconds": 4.63
   },
   "well.shelves": {
     "take": "27d307adcd2e",
@@ -932,51 +924,51 @@
     "seconds": 5.18
   },
   "frog.well.basin": {
-    "take": "3b1a078206bc",
-    "seconds": 5.45
+    "take": "1ddd5cf3866b",
+    "seconds": 5.59
   },
   "frog.well.slipper": {
-    "take": "fb9a8d17e694",
-    "seconds": 6.67
+    "take": "1ade52ad369a",
+    "seconds": 6.77
   },
   "frog.well.ice": {
-    "take": "79e14f77d330",
-    "seconds": 5.74
+    "take": "9f99494a390e",
+    "seconds": 5.88
   },
   "frog.well.up": {
-    "take": "7d63d7151563",
-    "seconds": 4.25
+    "take": "fc2449a73301",
+    "seconds": 4.39
   },
   "frog.green.nocan": {
-    "take": "9040d02ce944",
-    "seconds": 5.81
+    "take": "d08c62464826",
+    "seconds": 5.93
   },
   "frog.green.butt": {
-    "take": "774e48736b06",
-    "seconds": 4.94
+    "take": "f24a3a870512",
+    "seconds": 5.04
   },
   "frog.green.bed": {
-    "take": "7f736381cd7b",
-    "seconds": 4.68
+    "take": "55206c514cb5",
+    "seconds": 4.82
   },
   "frog.green.sprite": {
-    "take": "927152f76f32",
-    "seconds": 4.51
+    "take": "0b2595b0a6de",
+    "seconds": 4.63
   },
   "frog.green.sage": {
-    "take": "9bc615090303",
-    "seconds": 4.75
+    "take": "93ebd98bdfb8",
+    "seconds": 4.92
   },
   "frog.green.done": {
-    "take": "c52318294af6",
-    "seconds": 4.27
+    "take": "15c5015bfe72",
+    "seconds": 4.42
   },
   "kitchen.enter": {
     "take": "8081d21cc144",
     "seconds": 7.82
   },
   "kitchen.cook.cold": {
-    "take": "a2592c1eb885",
+    "take": "e75c68dde97c",
     "seconds": 7.82
   },
   "kitchen.stove.cold": {
@@ -1024,24 +1016,24 @@
     "seconds": 9.07
   },
   "kitchen.lesson": {
-    "take": "dc838faa47f6",
-    "seconds": 9.17
+    "take": "3764f12b5ffa",
+    "seconds": 9.46
   },
   "kitchen.learned": {
-    "take": "70c5336c7e12",
-    "seconds": 8.26
+    "take": "c9910260c139",
+    "seconds": 8.35
   },
   "kitchen.cook.fire": {
-    "take": "b5ec5f48bb0d",
-    "seconds": 6.05
+    "take": "c2437e992146",
+    "seconds": 6.02
   },
   "kitchen.cook.mum": {
-    "take": "8d29202fb5e3",
-    "seconds": 5.35
+    "take": "1185cb452607",
+    "seconds": 5.28
   },
   "kitchen.cook.after": {
-    "take": "c0da033222dc",
-    "seconds": 5.35
+    "take": "eca56e26ad56",
+    "seconds": 5.3
   },
   "kitchen.ring": {
     "take": "ce8763661344",
@@ -1148,60 +1140,56 @@
     "seconds": 8.38
   },
   "frog.kitchen.sage": {
-    "take": "748c441e2013",
-    "seconds": 5.54
+    "take": "cc51804aa287",
+    "seconds": 5.69
   },
   "frog.kitchen.water": {
-    "take": "078d65211ae6",
-    "seconds": 5.71
+    "take": "dfb215c13650",
+    "seconds": 5.86
   },
   "frog.kitchen.stove": {
-    "take": "6ed7c0f6c814",
-    "seconds": 4.85
+    "take": "d27cd2931444",
+    "seconds": 4.94
   },
   "frog.kitchen.stir": {
-    "take": "816e825c61fc",
-    "seconds": 5.23
+    "take": "6b2a57e25c6f",
+    "seconds": 5.35
   },
   "frog.kitchen.cook": {
-    "take": "7ac8262dd4f4",
-    "seconds": 3.62
-  },
-  "frog.kitchen.down": {
-    "take": "d0e542481415",
-    "seconds": 3.77
-  },
-  "frog.kitchen.done": {
-    "take": "279b75f3352c",
+    "take": "86107c8a88ab",
     "seconds": 3.79
   },
+  "frog.kitchen.down": {
+    "take": "2c5a3d76c8e0",
+    "seconds": 3.91
+  },
+  "frog.kitchen.done": {
+    "take": "46661833cb6b",
+    "seconds": 3.96
+  },
   "frog.boiler.valve": {
-    "take": "7f768dc27291",
-    "seconds": 5.16
+    "take": "72c537c10890",
+    "seconds": 5.28
   },
   "frog.boiler.cook": {
-    "take": "32440e599e8f",
-    "seconds": 4.85
+    "take": "549ba9957431",
+    "seconds": 5.02
   },
   "frog.boiler.fire": {
-    "take": "ea2651a56d8a",
-    "seconds": 6.22
+    "take": "0443fdf60c07",
+    "seconds": 6.31
   },
   "frog.boiler.plate": {
-    "take": "a8859f96df81",
-    "seconds": 5.71
+    "take": "f10c5e249e2b",
+    "seconds": 5.83
   },
   "frog.boiler.painting": {
-    "take": "cb8befaa8fff",
-    "seconds": 6.74
+    "take": "18f4dccc6d3d",
+    "seconds": 6.82
   },
   "frog.boiler.done": {
-    "take": "9d82e181c296",
-    "seconds": 3.98
-  },
-  "archive.enter": {
-    "take": "69e13c42b5b4",
-    "seconds": 7.44
+    "take": "21a7b6547255",
+    "seconds": 4.13
   },
   "archive.cabinet.sealed": {
     "take": "3033d3414313",
@@ -1276,52 +1264,48 @@
     "seconds": 5.88
   },
   "kitchen.cook.cinnamon": {
-    "take": "9bb729de8f53",
-    "seconds": 8.26
+    "take": "eb2c4a395085",
+    "seconds": 8.35
   },
   "kitchen.cook.egg": {
-    "take": "3bac738ac628",
-    "seconds": 8.81
+    "take": "a757d00d836b",
+    "seconds": 9.12
   },
   "kitchen.cook.thanked": {
-    "take": "acf1e7a269db",
+    "take": "920710a4c123",
     "seconds": 5.18
   },
   "frog.archive.slipper": {
-    "take": "5a516367ea52",
-    "seconds": 6.14
+    "take": "dcfd287a8edf",
+    "seconds": 6.29
   },
   "frog.archive.print": {
-    "take": "c51057ac48f9",
-    "seconds": 5.98
+    "take": "72777cb54ceb",
+    "seconds": 6.05
   },
   "frog.archive.pedestal": {
-    "take": "e65ac50e91c4",
-    "seconds": 4.51
+    "take": "7e22f0170494",
+    "seconds": 4.66
   },
   "frog.archive.cabinet": {
-    "take": "4b6c4e6c4c1f",
-    "seconds": 6.84
+    "take": "67bfb2ee46bb",
+    "seconds": 6.96
   },
   "frog.archive.done": {
-    "take": "279b75f3352c",
-    "seconds": 3.79
-  },
-  "frog.court.music": {
-    "take": "6bec2e92e5e1",
-    "seconds": 6.89
+    "take": "46661833cb6b",
+    "seconds": 3.96
   },
   "frog.kitchen.cinnamon": {
-    "take": "0b10d7d8bb33",
-    "seconds": 5.4
+    "take": "ea3e13cf47c7",
+    "seconds": 5.54
   },
   "frog.hall.specs": {
-    "take": "654284573544",
-    "seconds": 6.41
+    "take": "568fd2a312a8",
+    "seconds": 6.48
   },
   "frog.court.pip": {
-    "take": "9cb529e6685d",
-    "seconds": 6.29
+    "take": "eb069a11bb2c",
+    "seconds": 6.38
   },
   "library.enter": {
     "take": "61a982e58957",
@@ -1440,140 +1424,140 @@
     "seconds": 5.02
   },
   "frog.free.1": {
-    "take": "888928753ff2",
-    "seconds": 4.03
+    "take": "0fc25dc8957c",
+    "seconds": 4.15
   },
   "frog.free.2": {
-    "take": "4b4be3498c54",
-    "seconds": 5.76
-  },
-  "frog.loosen.1": {
-    "take": "9f7b2f8980dc",
-    "seconds": 5.74
-  },
-  "frog.loosen.2": {
-    "take": "3376a1f03609",
-    "seconds": 4.51
-  },
-  "frog.book.1": {
-    "take": "a943bf9d13a5",
-    "seconds": 6.24
-  },
-  "frog.book.2": {
-    "take": "289042985ad2",
-    "seconds": 5.18
-  },
-  "frog.hall.1": {
-    "take": "654be740c79b",
-    "seconds": 5.47
-  },
-  "frog.hall.2": {
-    "take": "86e41f6ba147",
-    "seconds": 5.23
-  },
-  "frog.hall.3": {
-    "take": "4d7244798344",
-    "seconds": 4.22
-  },
-  "frog.hall.key": {
-    "take": "fb79c3c5b507",
-    "seconds": 5.45
-  },
-  "frog.hall.open": {
-    "take": "fed1494da13d",
-    "seconds": 4.44
-  },
-  "frog.garden.can": {
-    "take": "9ce4f7008dfd",
-    "seconds": 4.37
-  },
-  "frog.garden.1": {
-    "take": "1e2995787a70",
-    "seconds": 5.26
-  },
-  "frog.garden.2": {
-    "take": "2abed9aa11b3",
-    "seconds": 5.62
-  },
-  "frog.garden.bloom": {
-    "take": "2c9bd77edd86",
-    "seconds": 5.45
-  },
-  "frog.garden.bucket": {
-    "take": "5806fe8e3bf7",
-    "seconds": 5.52
-  },
-  "frog.garden.done": {
-    "take": "e9ac76fff36f",
-    "seconds": 3.82
-  },
-  "frog.garden.key": {
-    "take": "e557d99e5aff",
-    "seconds": 4.99
-  },
-  "frog.garden.rope": {
-    "take": "c4c86181d74e",
-    "seconds": 5.45
-  },
-  "frog.garden.down": {
-    "take": "ad6e04e8754c",
-    "seconds": 5.4
-  },
-  "frog.court.1": {
-    "take": "7f4b93fcbfe3",
-    "seconds": 5.74
-  },
-  "frog.court.2": {
-    "take": "b143c4e0fbb0",
-    "seconds": 5.88
-  },
-  "frog.court.3": {
-    "take": "547753b92b08",
-    "seconds": 4.32
-  },
-  "frog.court.owl": {
-    "take": "b615f11ff56c",
-    "seconds": 6.48
-  },
-  "frog.court.fill": {
-    "take": "202ddd7e70c9",
-    "seconds": 5.09
-  },
-  "frog.court.kitchen": {
-    "take": "53ab3134c613",
-    "seconds": 4.27
-  },
-  "frog.lib.1": {
-    "take": "e85eb1e88bf5",
-    "seconds": 5.28
-  },
-  "frog.lib.2": {
-    "take": "ae8b1cf9a90f",
-    "seconds": 5.35
-  },
-  "frog.lib.3": {
-    "take": "c344585c844a",
+    "take": "03ba72560bfb",
     "seconds": 5.9
   },
+  "frog.loosen.1": {
+    "take": "a51506c1545e",
+    "seconds": 5.81
+  },
+  "frog.loosen.2": {
+    "take": "80e0dc0f7238",
+    "seconds": 4.63
+  },
+  "frog.book.1": {
+    "take": "cd85351913ca",
+    "seconds": 6.41
+  },
+  "frog.book.2": {
+    "take": "7cd92ed4302e",
+    "seconds": 5.3
+  },
+  "frog.hall.1": {
+    "take": "e17c8a8b782d",
+    "seconds": 5.64
+  },
+  "frog.hall.2": {
+    "take": "422ec76df564",
+    "seconds": 5.35
+  },
+  "frog.hall.3": {
+    "take": "a068f84015db",
+    "seconds": 4.32
+  },
+  "frog.hall.key": {
+    "take": "a18eeb03639e",
+    "seconds": 5.54
+  },
+  "frog.hall.open": {
+    "take": "af6bcf31afc9",
+    "seconds": 4.56
+  },
+  "frog.garden.can": {
+    "take": "eb8a4654cd0c",
+    "seconds": 4.54
+  },
+  "frog.garden.1": {
+    "take": "79ea5f990dec",
+    "seconds": 5.38
+  },
+  "frog.garden.2": {
+    "take": "515ca477ccbb",
+    "seconds": 5.78
+  },
+  "frog.garden.bloom": {
+    "take": "3e364f346717",
+    "seconds": 5.54
+  },
+  "frog.garden.bucket": {
+    "take": "d0d6981fa359",
+    "seconds": 5.66
+  },
+  "frog.garden.done": {
+    "take": "d3f985bd13cd",
+    "seconds": 3.98
+  },
+  "frog.garden.key": {
+    "take": "dbc73078ad6e",
+    "seconds": 5.09
+  },
+  "frog.garden.rope": {
+    "take": "a1cdf72b265b",
+    "seconds": 5.59
+  },
+  "frog.garden.down": {
+    "take": "71f4d3be735b",
+    "seconds": 5.57
+  },
+  "frog.court.1": {
+    "take": "4529b4483b4a",
+    "seconds": 5.88
+  },
+  "frog.court.2": {
+    "take": "c1f6ff5bae9a",
+    "seconds": 6
+  },
+  "frog.court.3": {
+    "take": "0f80270a9847",
+    "seconds": 4.42
+  },
+  "frog.court.owl": {
+    "take": "10dd91f435d4",
+    "seconds": 6.6
+  },
+  "frog.court.fill": {
+    "take": "9009ea8044a9",
+    "seconds": 5.18
+  },
+  "frog.court.kitchen": {
+    "take": "1119e742f4bd",
+    "seconds": 4.42
+  },
+  "frog.lib.1": {
+    "take": "5a5a321995bb",
+    "seconds": 5.42
+  },
+  "frog.lib.2": {
+    "take": "fb389542f1da",
+    "seconds": 5.5
+  },
+  "frog.lib.3": {
+    "take": "de1f47cfa2a4",
+    "seconds": 5.98
+  },
   "frog.lib.globe": {
-    "take": "49ecac9d5c0d",
-    "seconds": 4.1
+    "take": "a45f8eb8f533",
+    "seconds": 4.22
   },
   "frog.lib.done": {
-    "take": "6d5815ba9bb1",
-    "seconds": 4.3
+    "take": "1a6d7cf70eb9",
+    "seconds": 4.46
   },
   "frog.start.1": {
-    "take": "f4c5c35b092f",
-    "seconds": 5.76
+    "take": "574d68be6e49",
+    "seconds": 5.83
   },
   "frog.start.2": {
-    "take": "e87cd2e043a3",
-    "seconds": 5.28
+    "take": "ae80ff8fe756",
+    "seconds": 5.4
   },
   "frog.start.3": {
-    "take": "d21a3cc4ff86",
-    "seconds": 5.04
+    "take": "dc216d9da513",
+    "seconds": 5.21
   },
   "study.enter": {
     "take": "7b196bd222a8",
@@ -1683,60 +1667,76 @@
     "take": "2c47b7031fd0",
     "seconds": 4.37
   },
-  "frog.court.study": {
-    "take": "b62cb47e7bd7",
-    "seconds": 6.19
-  },
   "frog.court.hunt": {
-    "take": "d82f59a62109",
-    "seconds": 6.12
+    "take": "c478c3d1d74b",
+    "seconds": 6.29
   },
   "frog.garden.hunt": {
-    "take": "9db6e0b4f209",
-    "seconds": 6.05
-  },
-  "frog.hunt.back": {
-    "take": "57e55d57ceef",
-    "seconds": 4.63
+    "take": "db22745197a8",
+    "seconds": 6.14
   },
   "frog.hunt.greenhouse": {
-    "take": "b433353b9550",
-    "seconds": 6.6
+    "take": "36f6c06049c0",
+    "seconds": 6.7
   },
   "frog.hunt.well": {
-    "take": "1ce276a4d068",
-    "seconds": 5.74
+    "take": "f8e016077117",
+    "seconds": 5.86
   },
   "frog.hunt.kitchen": {
-    "take": "4c15123465ed",
-    "seconds": 5.98
+    "take": "e4963537d885",
+    "seconds": 6.14
   },
   "frog.hunt.archive": {
-    "take": "63df8206ef68",
-    "seconds": 7.2
+    "take": "eaf0fd80e530",
+    "seconds": 7.34
   },
   "frog.study.journal": {
-    "take": "6659482bfa9c",
-    "seconds": 5.81
+    "take": "3d5117436e18",
+    "seconds": 5.95
   },
   "frog.study.bed": {
-    "take": "6087aa7c6a55",
-    "seconds": 5.52
+    "take": "349e22ae139f",
+    "seconds": 5.66
   },
   "frog.study.desk": {
-    "take": "1de767be00ed",
-    "seconds": 4.7
+    "take": "b4d372a7e83f",
+    "seconds": 4.78
   },
   "frog.study.away": {
-    "take": "00941cbc0920",
-    "seconds": 5.81
+    "take": "b5e8f9af0004",
+    "seconds": 5.93
   },
   "frog.study.done": {
-    "take": "279b75f3352c",
-    "seconds": 3.79
+    "take": "46661833cb6b",
+    "seconds": 3.96
   },
-  "frog.follow": {
-    "take": "2a030547c9b2",
-    "seconds": 4.34
+  "court.potion": {
+    "take": "e02323deef35",
+    "seconds": 5.93
+  },
+  "court.potion.open": {
+    "take": "cdd5e41bbc5a",
+    "seconds": 5.54
+  },
+  "court.music": {
+    "take": "39457491cfb7",
+    "seconds": 7.46
+  },
+  "archive.enter": {
+    "take": "e0ef4816c57b",
+    "seconds": 6.98
+  },
+  "frog.court.music": {
+    "take": "3c9f27b08ffc",
+    "seconds": 6.74
+  },
+  "frog.court.study": {
+    "take": "3384ffac4799",
+    "seconds": 5.86
+  },
+  "frog.hunt.back": {
+    "take": "67fc2780076a",
+    "seconds": 4.37
   }
 }

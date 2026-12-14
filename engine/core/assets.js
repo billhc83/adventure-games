@@ -6,6 +6,9 @@ export const loadImg = src => new Promise((res, rej) => {
   i.src = src;
 });
 
+// Sprite pictures are downloaded as lossless WebP (tools/pipeline/webp.py); one with no WebP copy yet loads as PNG.
+const loadPacked = png => loadImg(png.replace(/\.png$/, '.webp')).catch(() => loadImg(png));
+
 // Art is looked up folder by folder, so a sequel can fall back to its series' shared art.
 async function findSprite(name, roots) {
   for (const root of roots) {
@@ -18,7 +21,7 @@ async function findSprite(name, roots) {
 export async function loadSprite(name, roots) {
   const { base, meta } = await findSprite(name, roots);
   const dirs = await Promise.all(Array.from({ length: meta.dirs }, async (_, d) => {
-    const img = await loadImg(`${base}${name}_${d}.png`);
+    const img = await loadPacked(`${base}${name}_${d}.png`);
     const c = document.createElement('canvas');
     c.width = img.width; c.height = img.height;
     const cx = c.getContext('2d', { willReadFrequently: true });
@@ -36,7 +39,7 @@ export async function loadSprite(name, roots) {
 export async function loadSheet(name, roots) {
   const { base, meta } = await findSprite(name, roots);
   const imgs = {};
-  await Promise.all(Object.entries(meta.clips).map(async ([clip, c]) => { imgs[clip] = await loadImg(base + c.sheet); }));
+  await Promise.all(Object.entries(meta.clips).map(async ([clip, c]) => { imgs[clip] = await loadPacked(base + c.sheet); }));
   return { name, meta, imgs };
 }
 

@@ -1,4 +1,4 @@
-// The Fountain Court, the middle of the school: the hallway behind the player, the kitchen, potion and music room
+// The Fountain Court, the middle of the school: the hallway behind the player, the kitchen, study and archive
 // doors round the walls and the gate to the night garden. The same plan as the courtyard in The Missing Moonstone.
 // Here too: the stone owl that turns moonlight onto the bench's hidden catch, and the sapphire fountain with
 // Pip, a very small frog, caught in mid-leap until Kindle can warm them.
@@ -57,7 +57,7 @@ function trickle(ctx, p, f, room) {
   ctx.restore();
 }
 
-// A great blob of purple wax over the join of the music room doors, with its runs.
+// A great blob of purple wax over the join of the archive doors, with its runs.
 function waxSeal(ctx, p, room) {
   if (room.game.flags.archiveOpen) return;
   const { x, y } = p.center;
@@ -142,7 +142,7 @@ export const buildCourtyard = sprites => makeRoom(definition(sprites), () => {
       room.speak('court.kitchen.open');
     } }, ROOM.d, ROOM.w, ROOM.wallH));
   // the study is up the stair behind it; the key comes rattling out of the boiler pipes
-  props.push(makeWallSpot({ id: 'potion-door', name: 'Potion room door', lean: 0, ...POTION,
+  props.push(makeWallSpot({ id: 'potion-door', name: 'Study door', lean: 0, ...POTION,
     onUse: (room) => {
       if (!room.game.flags.studyOpen) return room.speak('court.potion');
       room.game.sound.play('door');
@@ -159,7 +159,7 @@ export const buildCourtyard = sprites => makeRoom(definition(sprites), () => {
   props.push(makeWallSpot({ id: 'gate', name: 'Garden gate', lean: 0, ...GATE,
     onUse: (room) => { room.game.sound.play('gate'); room.game.travel('garden'); } }, ROOM.d, ROOM.w, ROOM.wallH));
   // sealed with wax until Kindle melts it; the Archive is behind it
-  props.push(makeWallSpot({ id: 'music-door', name: 'Music room door', lean: 0, ...MUSIC,
+  props.push(makeWallSpot({ id: 'music-door', name: 'Archive door', lean: 0, ...MUSIC,
     onUse: (room) => {
       if (!room.game.flags.archiveOpen) return room.speak('court.music');
       room.game.sound.play('door');
@@ -342,8 +342,8 @@ function definition(sprites) {
     floorLook: PAVING,
     backdrop,
     window: { x: 6.2 },                                    // moonlight on the paving
-    decor: [inWall(sprites.doorKitchen, KITCHEN.x), inWall(sprites.doorPotion, POTION.x), inWall(sprites.gardenGate, GATE.x),
-      inWall(sprites.doorMusic, MUSIC.x), ...SCONCES.map(x => ({ sprite: sprites.sconce, x, z0: 1.4 }))],
+    decor: [inWall(sprites.doorKitchen, KITCHEN.x), inWall(sprites.doorStudy, POTION.x), inWall(sprites.gardenGate, GATE.x),
+      inWall(sprites.doorArchive, MUSIC.x), ...SCONCES.map(x => ({ sprite: sprites.sconce, x, z0: 1.4 }))],
     glows: SCONCES.map(x => ({ x: x - .15, y: ROOM.d - .1, z: 1.9, r: 80 })),
     lights: [{ x: 1.3, y: 4.4, z: 1.0, r: 190 }, { x: 3.2, y: 4.4, z: 1.0, r: 170 }, { x: 5.6, y: 2.6, z: 1.0, r: 260 },
       { x: 9.3, y: 4.2, z: 1.0, r: 200 }, { x: 5.5, y: 0.4, z: 0.2, r: 170 },
