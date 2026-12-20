@@ -1,6 +1,6 @@
 // Sound effects and looping backgrounds, looked up by name. A game without a sound of that name is simply quiet.
 // <folder>/manifest.json lists what there is (written by tools/sounds/make.mjs).
-const FADE = 0.8;
+const FADE = 0.8, EASE = .06;                 // seconds: a loop's fade-out, and the time constant of a change of level
 
 export class Sound {
   constructor() {
@@ -39,7 +39,8 @@ export class Sound {
     if (this.buffers.has(name) && this.ctx.state === 'running') this._start(name, false, this.list[name].volume, rate);
   }
   // One looping sound per channel. Asking for the one already playing leaves it be; null fades it out.
-  loop(channel, name = null) {
+  // `level` (0-1) is the share of its listed volume a loop starts at; see `level()` below.
+  loop(channel, name = null, { level = 1 } = {}) {
     if (name) this.heard.add(name);
     const now = this.loops[channel];
     if ((now?.name ?? null) === (name && this.buffers.has(name) ? name : null)) return;
@@ -49,6 +50,16 @@ export class Sound {
       now.source.stop(t + fade);
       delete this.loops[channel];
     }
-    if (name && this.buffers.has(name)) this.loops[channel] = { name, ...this._start(name, true, this.list[name].volume) };
+    if (name && this.buffers.has(name)) this.loops[channel] = { name, volume: this.list[name].volume, ...this._start(name, true, this.list[name].volume * level) };
+  }
+  // Sets how loud the loop on a channel plays, 0-1 of its listed volume, eased so it never clicks. Nothing playing: nothing happens.
+  // With `hold` (seconds) the loop falls quiet again unless the level is set again within that time, so a caller that
+  // sets it every frame goes silent by itself when its frames stop (the room it is in is left or covered).
+  level(channel, v, { hold = null } = {}) {
+    const l = this.loops[channel];
+    if (!l) return;
+    const t = this.ctx.currentTime, g = l.gain.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(Math.max(0, Math.min(1, v)) * l.volume, t, EASE);
+    if (hold != null) g.setTargetAtTime(0, t + hold, EASE);
   }
 }

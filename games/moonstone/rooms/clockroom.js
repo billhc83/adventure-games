@@ -178,7 +178,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-clock',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { towerstairs: { x: DOOR.x, y: 0.9, dir: 4 }, rafters: { x: 7.6, y: 2.8, dir: 0 } },
     wallLook: STONE(81),
     floorLook: floor(ROOM, 82, 222, 12, 21, 0.55),

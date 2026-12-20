@@ -1,6 +1,6 @@
-// What the rooms under the open sky are painted with: stone walls, ivy, clipped hedges and the night itself.
-import { W, toScreen } from '../../../engine/core/proj.js';
-import { rng } from '../../../engine/core/util.js';
+// What a room under the open sky is painted with: stone walls, ivy, clipped hedges and the night itself.
+import { W, toScreen } from '../core/proj.js';
+import { rng } from '../core/util.js';
 
 // Courses of stone in the rectangle, each block its own shade.
 export function stonework(g, x0, y0, x1, y1, r, hue = 250) {

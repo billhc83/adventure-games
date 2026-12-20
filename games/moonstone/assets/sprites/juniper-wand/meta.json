@@ -1,0 +1,17 @@
+{
+ "size": 336,
+ "dirs": 8,
+ "height": 1.5,
+ "ppu": 120.00000000000001,
+ "elevation": 50.0,
+ "anchorX": 168.0,
+ "anchorY": 206.8757946338419,
+ "clips": {
+  "cast": {
+   "frames": 18,
+   "fps": 14,
+   "hit": 12,
+   "sheet": "cast.png"
+  }
+ }
+}

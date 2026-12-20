@@ -15,6 +15,11 @@ export class Grid {
       if (cx > x0 && cx < x1 && cy > y0 && cy < y1) this.blocked[r * this.cols + c] = 1;
     }
   }
+  // Block every cell whose middle `inside(x, y)` says is taken: a shape that is not a rectangle.
+  blockWhere(inside) {
+    for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++)
+      if (inside((c + .5) * this.cell, (r + .5) * this.cell)) this.blocked[r * this.cols + c] = 1;
+  }
   blockOutside(margin) {
     for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
       const cx = (c + .5) * this.cell, cy = (r + .5) * this.cell;

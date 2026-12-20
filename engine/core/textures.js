@@ -13,7 +13,7 @@ function shadeFloor(g, w, h) {
 export function bakeFloor(roomW, roomD, look = {}) {
   const w = Math.round(roomW * PPU), h = Math.round(roomD * PPU * SIN);
   const c = makeCanvas(w, h), g = c.getContext('2d');
-  if (look.paint) { look.paint(g, w, h); shadeFloor(g, w, h); return c; }
+  if (look.paint) { look.paint(g, w, h); if (!look.noShade) shadeFloor(g, w, h); return c; }
   const r = rng(11);
   const plankH = 0.5 * PPU * SIN;                       // planks run left-right, 0.5 units wide
   for (let y = 0, row = 0; y < h; y += plankH, row++) {
@@ -87,6 +87,37 @@ export function bakeWoodPanel(w, h) {
 // (cutaway), with a thick stone cap along the top. Left is baked, right is its mirror.
 export const SPLAY = 80;                                   // how far the top of the back wall flares past each floor corner
 
+// For a wall hung as a sprite, wider than its room (wallLook.corners): cut it off along the two lines where the side
+// walls turn, so they meet it, and shade both faces into the crease.
+const cornerLines = (roomW, roomD, wallH) => {
+  const A = toScreen(0, roomD, wallH), B = toScreen(0, roomD, 0), x1 = B.x + roomW * PPU;
+  return [[{ x: A.x - SPLAY, y: A.y }, B], [{ x: x1 + SPLAY, y: A.y }, { x: x1, y: B.y }]];
+};
+// adds to the current path everything a back wall may cover (straight up above the side walls, and below the floor line)
+export function betweenCorners(g, roomW, roomD, wallH) {
+  const [[tl, bl], [tr, br]] = cornerLines(roomW, roomD, wallH), up = tl.y - 2 * H, down = bl.y + 2 * H;
+  g.moveTo(tl.x, up);
+  for (const p of [tl, bl, { x: bl.x, y: down }, { x: br.x, y: down }, br, tr, { x: tr.x, y: up }]) g.lineTo(p.x, p.y);
+  g.closePath();
+}
+export function shadeCorners(g, roomW, roomD, wallH) {
+  for (const [top, foot] of cornerLines(roomW, roomD, wallH)) {
+    const dx = foot.x - top.x, dy = foot.y - top.y, len = Math.hypot(dx, dy), nx = -dy / len * 34, ny = dx / len * 34;
+    const fade = g.createLinearGradient(top.x - nx, top.y - ny, top.x + nx, top.y + ny);
+    for (const [at, a] of [[0, 0], [.3, .2], [.5, .55], [.7, .2], [1, 0]]) fade.addColorStop(at, `rgba(0,0,0,${a})`);
+    g.fillStyle = fade; g.beginPath(); g.moveTo(top.x - nx, top.y - ny);
+    for (const p of [{ x: top.x + nx, y: top.y + ny }, { x: foot.x + nx, y: foot.y + ny }, { x: foot.x - nx, y: foot.y - ny }]) g.lineTo(p.x, p.y);
+    g.fill();
+  }
+}
+export function meetCorners(decor, sides, roomW, roomD, wallH) {
+  const g = decor.getContext('2d');
+  g.save(); g.globalCompositeOperation = 'destination-in'; g.beginPath(); betweenCorners(g, roomW, roomD, wallH); g.fill(); g.restore();
+  for (const face of [g, sides.getContext('2d')]) {
+    face.save(); face.globalCompositeOperation = 'source-atop'; shadeCorners(face, roomW, roomD, wallH); face.restore();
+  }
+}
+
 // Back wall warped into a trapezoid (wider at the top), baked row by row onto a full-screen canvas.
 export function bakeFlaredBackWall(wall, roomW, roomD, wallH) {
   const c = makeCanvas(W, H), g = c.getContext('2d');
@@ -99,7 +130,14 @@ export function bakeFlaredBackWall(wall, roomW, roomD, wallH) {
 }
 
 export function bakeSideWalls(roomW, roomD, wallH, look = {}) {
-  const c = makeCanvas(W, H), g = c.getContext('2d');
+  const c = makeCanvas(W, H);
+  paintSideWalls(c.getContext('2d'), roomW, roomD, wallH, look);
+  return c;
+}
+
+// The two side walls, painted wherever the room's corners are on screen now: a scrolling area that wants walls at its
+// ends draws them itself with this, since the room bakes none for it.
+export function paintSideWalls(g, roomW, roomD, wallH, look = {}) {
   const A = toScreen(0, roomD, wallH), B = toScreen(0, roomD, 0), C = toScreen(0, 0, 0);
   A.x -= SPLAY;                                           // top back corner flares out to meet the back wall
   const D = { x: C.x + (A.x - B.x), y: C.y + (A.y - B.y) }, CAP = 22;   // constant height: a parallelogram, not a ramp
@@ -132,20 +170,19 @@ export function bakeSideWalls(roomW, roomD, wallH, look = {}) {
     // shading: darker toward the camera and toward the outer edge
     g.save(); g.beginPath(); [P(0, 0), P(1, 0), P(1, 1), P(0, 1)].forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.clip();
     const sh = g.createLinearGradient(C.x, 0, D.x, 0); sh.addColorStop(0, 'rgba(8,6,25,0)'); sh.addColorStop(1, "rgba(8,6,25,.3)");
-    g.fillStyle = sh; g.fillRect(0, 0, W, H);
+    g.fillStyle = sh; g.fillRect(-4 * W, -4 * H, 9 * W, 9 * H);
     const fr = g.createLinearGradient(0, B.y, 0, C.y); fr.addColorStop(0, 'rgba(8,6,25,.1)'); fr.addColorStop(1, 'rgba(8,6,25,.35)');
-    g.fillStyle = fr; g.fillRect(0, 0, W, H);
+    g.fillStyle = fr; g.fillRect(-4 * W, -4 * H, 9 * W, 9 * H);
     g.restore();
     // thick stone cap and its cut front end
     const t0 = P(0, 1), t1 = P(1, 1);
     poly([t0, t1, { x: t1.x - CAP, y: t1.y }, { x: t0.x - CAP, y: t0.y }], look.cap || '#6a5a86');
-    g.strokeStyle = '#9a8abb'; g.lineWidth = 2; g.beginPath(); g.moveTo(t0.x - CAP, t0.y); g.lineTo(t1.x - CAP, t1.y); g.stroke();
+    g.strokeStyle = look.capEdge || '#9a8abb'; g.lineWidth = 2; g.beginPath(); g.moveTo(t0.x - CAP, t0.y); g.lineTo(t1.x - CAP, t1.y); g.stroke();
     g.strokeStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.moveTo(t0.x, t0.y); g.lineTo(t1.x, t1.y); g.stroke();
     g.restore();
   }
-  if (look.face) return c;                               // a room that draws its own wall caps it too
+  if (look.face) return;                                 // a room that draws its own wall caps it too
   const cx0 = A.x - CAP, cx1 = 2 * (C.x + roomW * PPU / 2) - A.x + CAP, ty = A.y;   // stone cap along the back wall top
   poly([{ x: cx0, y: ty }, { x: cx1, y: ty }, { x: cx1 - CAP, y: ty + 16 }, { x: cx0 + CAP, y: ty + 16 }], '#6a5a86');
   g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx0 + CAP, ty + 16); g.lineTo(cx1 - CAP, ty + 16); g.stroke();
-  return c;
 }

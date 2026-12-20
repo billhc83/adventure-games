@@ -7,7 +7,7 @@ import { PPU, COS, toScreen } from '../../../engine/core/proj.js';
 import { rng } from '../../../engine/core/util.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { BloomScene } from '../closeups/bloom.js';
-import { stonework, nightSky } from './outdoors.js';
+import { stonework, nightSky } from '../../../engine/rooms/outdoors.js';
 import { hide, huntHint } from './pieces.js';
 import { leadFrom } from './follow.js';
 
@@ -234,7 +234,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-greenhouse',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { garden: { x: DOOR.x, y: 0.9, dir: 4 } },
     wallLook: GLASS,
     floorLook: BRICK,

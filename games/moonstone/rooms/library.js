@@ -105,7 +105,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-library',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { hallway: { x: HALL.x, y: 4.8, dir: 0 }, towerstairs: { x: STAIR.x, y: 4.8, dir: 0 } },
     decor: [inWall(sprites.doorTower, HALL.x), inWall(sprites.stairDoor, STAIR.x),
       ...SCONCES.map(x => ({ sprite: sprites.sconce, x, z0: 1.4 }))],

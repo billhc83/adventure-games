@@ -231,7 +231,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-archive',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { courtyard: { x: DOOR.x, y: 0.9, dir: 4 } },
     wallLook: WALL,
     floorLook: FLOOR,

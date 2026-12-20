@@ -6,7 +6,7 @@ import { PPU, toScreen } from '../../../engine/core/proj.js';
 import { rng } from '../../../engine/core/util.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
 import { ChannelScene } from '../closeups/channels.js';
-import { stonework, ivy } from './outdoors.js';
+import { stonework, ivy } from '../../../engine/rooms/outdoors.js';
 import { hide, huntHint } from './pieces.js';
 import { leadFrom } from './follow.js';
 
@@ -182,7 +182,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-cellar',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { garden: { x: 2.2, y: 3.5, dir: 0 } },
     wallLook: WALL,
     floorLook: FLOOR,

@@ -170,7 +170,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-rafters',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { clockroom: { x: DOOR.x, y: 0.9, dir: 4 } },
     wallLook: BOARDS,
     floorLook: floor(ROOM, 91, 16, 36, 15, 0.4),

@@ -61,7 +61,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-tower',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { library: { x: DOOR.x, y: 0.9, dir: 4 }, clockroom: { x: 3.9, y: 3.0, dir: 0 } },
     wallLook: STONE(71),
     floorLook: floor(ROOM, 72, 225, 10, 20, 0.6),

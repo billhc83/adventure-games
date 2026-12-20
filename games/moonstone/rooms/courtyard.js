@@ -8,7 +8,7 @@ import { inWall } from '../../../engine/core/walldecor.js';
 import { PPU, COS, toScreen } from '../../../engine/core/proj.js';
 import { rng } from '../../../engine/core/util.js';
 import { makeCompanion } from '../../../engine/mechanics/companion/index.js';
-import { stonework, ivy, hedges, nightSky } from './outdoors.js';
+import { stonework, ivy, hedges, nightSky } from '../../../engine/rooms/outdoors.js';
 import { PLACES, taken } from './pieces.js';
 import { NestScene } from '../closeups/nest.js';
 import { lined } from './pickup.js';
@@ -326,7 +326,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-courtyard',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { hallway: { x: 5.5, y: 0.9, dir: 4 }, kitchen: { x: 1.6, y: 4.3, dir: 0 }, garden: { x: GATE.x, y: 4.3, dir: 0 }, archive: { x: MUSIC.x, y: 4.3, dir: 0 }, study: { x: POTION.x, y: 4.3, dir: 0 } },
     onResume(room, result) {
       if (!result?.nest) return;

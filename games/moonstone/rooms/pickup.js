@@ -1,26 +1,8 @@
-// A small thing lying in a room that can be picked up once, and the soft things for the little bird's nest,
-// which lie about the school once the bird has asked.
-import { makeFlat, stamp } from '../../../engine/core/props.js';
-import { toScreen } from '../../../engine/core/proj.js';
+// The soft things for the little bird's nest, which lie about the school once the bird has asked.
+import { pickup } from '../../../engine/rooms/pickup.js';
 
 export const LININGS = ['straw', 'moss', 'wool', 'feather'];          // bottom of the nest to top
 export const lined = flags => LININGS.every(id => flags[`got-${id}`]);
-
-// Shown while `there(flags)` is true. `spot` is where it lies, `use` where Juniper stands to take it.
-export function pickup({ id, name, sprite, spot, use, there, take, scale = 1, sortY = spot.y }) {
-  const at = () => toScreen(spot.x, spot.y, spot.z || 0);
-  const prop = makeFlat({ id, name, x: spot.x, y: spot.y, w: .5, d: .4, use, onUse: take }, (ctx, p, room) => {
-    p.gone = !there(room.game.flags);
-    if (p.gone) return;
-    const a = at();
-    stamp(ctx, sprite, a.x, a.y - 8, { scale, shadow: .45 });
-  });
-  prop.flat = false;                                       // sorted with what stands, not painted under it
-  prop.sortY = sortY;
-  prop.gone = true;                                        // until first drawn
-  prop.hit = (sx, sy) => !prop.gone && Math.hypot(sx - at().x, sy - at().y + 8) < 30;
-  return prop;
-}
 
 export function lining(sprites, which, spot, use) {
   return pickup({

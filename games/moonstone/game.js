@@ -38,12 +38,13 @@ const pageOne = {
 };
 
 export default {
+  installable: true,                          // has app.webmanifest and assets/icon.png
   id: 'moonstone',
   title: 'Larkhollow: The Sleepy Heartstone',
   version: 1,
   art: ['games/moonstone/assets/'],        // searched in order; a sequel adds its series folder after its own
   lines,
-  loading: 'games/moonstone/assets/loading/loading.jpg',   // until it exists, the bar is shown on a plain screen
+  // loading: 'games/moonstone/assets/loading/loading.jpg',   // turn on once the picture exists; until then, a plain screen
   voice: 'games/moonstone/assets/voice/',
   sounds: 'games/moonstone/assets/sfx/',
   intro: {
@@ -89,8 +90,8 @@ export default {
     })(),
   },
   modules: [
-    inventory({ items: ITEMS }),
-    powers({ list: SPELLS, icon: drawSpellIcon }),
+    inventory({ items: ITEMS, gesture: 'give' }),                 // a thing used is held out first
+    powers({ list: SPELLS, icon: drawSpellIcon, cast: 'cast' }),     // a spell is waved and pointed
     journal({
       name: 'Spellbook', title: 'The Spells', icon: drawBookIcon, pages: [pageOne],
       entries: [['loosen', 'A gentle unsticking'], ['bloom', 'Coax things to grow'], ['flow', 'Water, wherever it hides'], ['kindle', 'A small, obedient fire'], ['recall', 'What a place remembers'], ['mend', 'Make broken things whole']],
@@ -129,7 +130,7 @@ export default {
     littleBird: 'little-bird', birdBath: 'bird-bath', oldNest: 'old-nest', newNest: 'new-nest', mossTuft: 'moss-tuft', woolTuft: 'wool-tuft', strawBundle: 'straw-bundle', sleepingWillow: 'sleeping-willow', moonPebble: 'moon-pebble',
     lessonBud0: 'lesson-bud0', lessonBud1: 'lesson-bud1', lessonBud2: 'lesson-bud2', lessonBud3: 'lesson-bud3',
   },
-  sheets: { juniper: 'juniper' },
+  sheets: { juniper: 'juniper', cast: 'juniper-wand', give: 'juniper-give' },
   puppets: { ottoline: 'ottoline' },
   start: 'bedroom',
   rooms: { bedroom: buildBedroom, hallway: buildHallway, library: buildLibrary, courtyard: buildCourtyard, garden: buildGarden, greenhouse: buildGreenhouse, well: buildCellar, kitchen: buildKitchen, boiler: buildBoiler, archive: buildArchive, study: buildStudy, towerstairs: buildTowerStairs, clockroom: buildClockRoom, rafters: buildRafters },

@@ -16,15 +16,20 @@ export default function lock() {
 const WHEELS = [-120, 0, 120];
 export class LockScene extends CloseUp {
   // id names this lock in the saved state; code is the three digits.
-  constructor({ id, code }) {
+  // Optional faces: an array of ids the wheels cycle through instead of 0-9; code is then three of those ids.
+  // drawFace(ctx, id, cx, cy, size) paints one (default: the id as text).
+  constructor({ id, code, faces = null, drawFace = null }) {
     super();
-    this.id = id; this.code = code;
+    this.id = id; this.code = code; this.faces = faces; this.drawFace = drawFace || defaultFace;
     this.pos = [0, 0, 0]; this.shown = [0, 0, 0];
     this.shake = 0; this.open = 0; this.msg = '';
     this.shackle = { x: 640 - 95, y: 120, w: 190, h: 120 };
   }
   onEnter() { this.wood = bakeWoodPanel(W, H); this.t = 0; }
   digits() { return this.pos.map(p => ((p % 10) + 10) % 10).join(''); }
+  // What the wheels show now: the digit string, or (with faces) the array of face ids.
+  shownCode() { return this.faces ? this.pos.map(p => this.faces[((p % this.faces.length) + this.faces.length) % this.faces.length]) : this.digits(); }
+  matches() { return this.faces ? this.shownCode().every((f, i) => f === this.code[i]) : this.digits() === this.code; }
   hitWheel(x, y) {
     for (let i = 0; i < 3; i++) {
       const cx = 640 + WHEELS[i];
@@ -40,7 +45,7 @@ export class LockScene extends CloseUp {
     const w = this.hitWheel(x, y);
     if (w) { this.pos[w[0]] += w[1]; this.msg = ''; this.game.sound.play('lock-turn'); return; }
     if (this.inRect(this.shackle, x, y)) {
-      if (this.digits() === this.code) { this.solved = true; this.open = 0; this.msg = 'Click! The shackle springs free.'; this.game.mod.lock.solve(this.id); this.game.sound.play('lock-open'); }
+      if (this.matches()) { this.solved = true; this.open = 0; this.msg = 'Click! The shackle springs free.'; this.game.mod.lock.solve(this.id); this.game.sound.play('lock-open'); }
       else { this.shake = 0.5; this.msg = 'The shackle will not budge.'; this.game.sound.play('lock-stuck'); }
     }
   }
@@ -81,7 +86,12 @@ export class LockScene extends CloseUp {
       ctx.fillStyle = '#f1e6c8'; ctx.fillRect(wx, wy, ww, wh);
       const o = this.shown[i], base = Math.round(o);
       ctx.font = 'bold 96px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2a1a08';
-      for (let k = -1; k <= 1; k++) { const v = base + k, y = wy + wh / 2 + (v - o) * -112; ctx.fillText(String(((v % 10) + 10) % 10), cx, y + 4); }
+      const n = this.faces ? this.faces.length : 10;
+      for (let k = -1; k <= 1; k++) {
+        const v = base + k, y = wy + wh / 2 + (v - o) * -112, m = ((v % n) + n) % n;
+        if (this.faces) { ctx.save(); this.drawFace(ctx, this.faces[m], cx, y, 90); ctx.restore(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; }
+        else ctx.fillText(String(m), cx, y + 4);
+      }
       const sh = ctx.createLinearGradient(0, wy, 0, wy + wh); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(.3, 'rgba(0,0,0,0)'); sh.addColorStop(.7, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.55)');
       ctx.fillStyle = sh; ctx.fillRect(wx, wy, ww, wh);
       ctx.restore();
@@ -101,4 +111,10 @@ export class LockScene extends CloseUp {
     if (this.msg) { ctx.font = 'italic 28px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#f6ead0'; ctx.fillText(this.msg, 640, 620); ctx.textAlign = 'left'; }
     this.drawVignette(ctx, .6);
   }
+}
+
+// With no art: the face's id as small text.
+function defaultFace(ctx, id, cx, cy, size) {
+  ctx.font = `bold ${Math.round(size * .26)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2a1a08';
+  ctx.fillText(String(id), cx, cy);
 }

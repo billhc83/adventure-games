@@ -1,14 +1,12 @@
 // Close-up: the Recall pedestal. Four pictures of the places the Headmistress tried; touch them in the order she
-// went. The order is worked out from her sleep-scrawled scraps. A wrong order only scatters the pictures.
-import { W, H } from '../../../engine/core/proj.js';
-import { bakeWoodPanel } from '../../../engine/core/textures.js';
-import { CloseUp } from '../../../engine/core/closeup.js';
+// went. The order is worked out from her sleep-scrawled scraps. The puzzle is engine/puzzles/order.js; here are
+// the four pictures.
 import { roundRect } from '../../../engine/core/util.js';
+import { OrderScene, tileSpot } from '../../../engine/puzzles/order.js';
 
 export const ORDER = ['greenhouse', 'well', 'kitchen', 'archive'];
 const SHOWN = ['kitchen', 'greenhouse', 'archive', 'well'];          // as they lie on the table
-export const tile = id => ({ x: 130 + SHOWN.indexOf(id) * 265 + 112, y: 360 });
-const HALF_W = 112, HALF_H = 150;
+export const tile = id => tileSpot(SHOWN.indexOf(id), SHOWN.length);
 
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 export const PICTURES = {
@@ -47,66 +45,16 @@ export const PICTURES = {
   },
 };
 
-export class RecallScene extends CloseUp {
-  constructor() { super(); this.picks = []; this.pause = 0; this.done = false; this.sparks = []; }
-  onEnter() {
-    this.wood = bakeWoodPanel(W, H);
-    this.game.voice.play('archive.lesson');
-  }
-
-  onPointerDown(x, y) {
-    if (this.done) return;
-    if (this.inBack(x, y)) return this.close();
-    if (this.picks.length === ORDER.length) return;
-    const id = SHOWN.find(id => Math.abs(tile(id).x - x) < HALF_W && Math.abs(tile(id).y - y) < HALF_H);
-    if (!id || this.picks.includes(id)) return;
-    this.picks.push(id);
-    this.game.sound.play('select');
-    if (this.picks.length < ORDER.length) return;
-    this.pause = 2.4;
-    if (this.picks.some((p, i) => p !== ORDER[i])) return this.game.sound.play('powers-miss');
-    this.done = true;
-    this.game.mod.powers.learn('recall');
-    this.game.sound.play('learn');
-    for (const p of ORDER) for (let k = 0; k < 30; k++) { const a = Math.random() * 6.28, s = 40 + Math.random() * 160; this.sparks.push({ x: tile(p).x, y: tile(p).y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: .8 + Math.random() }); }
-  }
-  onKey(k) { if (k === 'Escape' && !this.done) this.close(); }
-
-  update(dt) {
-    this.t += dt;
-    for (const s of this.sparks) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; }
-    this.sparks = this.sparks.filter(s => s.t < s.life);
-    if (!this.pause || (this.pause -= dt) > 0) return;
-    this.pause = 0;
-    if (this.done) return this.game.pop({ recall: true });
-    this.picks = [];
-  }
-
-  draw(ctx) {
-    ctx.drawImage(this.wood, 0, 0);
-    ctx.fillStyle = 'rgba(16,8,34,.8)'; roundRect(ctx, 90, 150, 1100, 440, 22); ctx.fill();
-    const full = this.picks.length === ORDER.length, wrong = full && !this.done;
-    ctx.textAlign = 'center';
-    for (const id of SHOWN) {
-      const { x, y } = tile(id), n = this.picks.indexOf(id);
-      const hot = !full && n < 0 && this.mx != null && Math.abs(this.mx - x) < HALF_W && Math.abs(this.my - y) < HALF_H;
-      ctx.fillStyle = hot ? '#453064' : '#32214c'; roundRect(ctx, x - HALF_W, y - HALF_H, HALF_W * 2, HALF_H * 2, 16); ctx.fill();
-      ctx.strokeStyle = n >= 0 ? (wrong ? '#d0707a' : '#d8a8ff') : '#8a6ab8'; ctx.lineWidth = n >= 0 ? 5 : 2; ctx.stroke();
-      ctx.save(); ctx.translate(x, y - 10); PICTURES[id](ctx); ctx.restore();
-      ctx.font = '24px Georgia, serif'; ctx.fillStyle = '#f6ead0'; ctx.fillText(this.game.line(`ui.recall.${id}`), x, y + HALF_H - 22);
-      if (n < 0) continue;
-      dot(ctx, x, y - HALF_H + 30, 21, '#e6c2ff');
-      ctx.font = 'bold 26px Georgia, serif'; ctx.fillStyle = '#2a1244'; ctx.fillText(n + 1, x, y - HALF_H + 39);
-    }
-    if (this.done) {                                        // the night, running from each picture to the next
-      ctx.strokeStyle = 'rgba(225,195,255,.85)'; ctx.lineWidth = 6; ctx.setLineDash([3, 18]); ctx.lineCap = 'round'; ctx.lineDashOffset = -this.t * 70;
-      ctx.beginPath(); ORDER.forEach((id, i) => { const p = tile(id), y = p.y - 10 + (i % 2 ? 34 : -34); i ? ctx.lineTo(p.x, y) : ctx.moveTo(p.x, y); }); ctx.stroke(); ctx.setLineDash([]);
-    }
-    for (const s of this.sparks) { ctx.fillStyle = `rgba(225,195,255,${1 - s.t / s.life})`; ctx.fillRect(s.x, s.y, 4, 4); }
-    ctx.font = 'italic 28px Georgia, serif'; ctx.fillStyle = '#f6ead0';
-    ctx.fillText(this.done ? 'Recall' : this.game.line(wrong ? 'ui.recall.wrong' : 'ui.recall.hint'), W / 2, 650);
-    ctx.textAlign = 'left';
-    this.drawBack(ctx);
-    this.drawVignette(ctx);
+export class RecallScene extends OrderScene {
+  constructor() {
+    super({
+      shown: SHOWN, answer: ORDER,
+      picture: (ctx, id) => PICTURES[id](ctx),
+      label: id => `ui.recall.${id}`,
+      lines: { lesson: 'archive.lesson', hint: 'ui.recall.hint', wrong: 'ui.recall.wrong', done: 'ui.recall.done' },
+      sounds: { wrong: 'powers-miss' },
+      onSolve: game => game.mod.powers.learn('recall'),
+      result: { recall: true },
+    });
   }
 }

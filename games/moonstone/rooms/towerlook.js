@@ -1,7 +1,7 @@
 // The inside of the clock tower: round stone walls below, old boards and beams up in the rafters.
 import { PPU, COS } from '../../../engine/core/proj.js';
 import { rng } from '../../../engine/core/util.js';
-import { stonework } from './outdoors.js';
+import { stonework } from '../../../engine/rooms/outdoors.js';
 
 export const STONE = seed => ({
   face(g, w, h) {

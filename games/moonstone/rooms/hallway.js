@@ -96,7 +96,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-hallway',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { bedroom: { x: BEDROOM.x, y: 4.8, dir: 0 }, library: { x: TOWER.x, y: 4.8, dir: 0 }, courtyard: { x: COURT.x, y: 4.8, dir: 0 } },
     wallLook: WALLS,
     decor: [inWall(sprites.doorJuniper, BEDROOM.x), inWall(sprites.doorTower, TOWER.x), inWall(sprites.doorCourt, COURT.x),

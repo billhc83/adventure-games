@@ -2,7 +2,7 @@
 // each spell does to them, and what the bench beside them remembers.
 import { makeSprite, stamp } from '../../../engine/core/props.js';
 import { PPU, toScreen } from '../../../engine/core/proj.js';
-import { tell } from './talk.js';
+import { tell } from '../../../engine/rooms/news.js';
 
 export const TOBIN = { x: 1.5, y: 1.5 };
 

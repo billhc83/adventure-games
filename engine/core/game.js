@@ -18,6 +18,7 @@ export class Game {
     this.lines = {};           // every spoken line, by id
     this.voice = new Voice();
     this.sound = new Sound();
+    this.loading = false;      // waiting for the next room's pictures: nothing moves or can be clicked
     this.held = null;          // { type: module id, id } currently selected from the bar
     this.time = 0;             // seconds of play
     this.slop = touch ? 16 : 0; // how far outside a small button a finger still counts
@@ -43,6 +44,11 @@ export class Game {
     if (top.onShow) top.onShow();
     this.trans = fade ? { type: 'fade', t: 0, dur: 0.6, focus: { x: W / 2, y: H / 2 } } : null;
   }
+  // Cross-fade from what is on screen to whatever the next frame draws.
+  fade(dur = .5) {
+    this._snapshot();
+    this.trans = { type: 'fade', t: 0, dur, focus: { x: W / 2, y: H / 2 } };
+  }
   mute(on) { this.voice.muted = on; this.sound.mute(on); }
   use(module) {
     for (const r of module.requires || []) if (!this.mod[r]) throw new Error(`module "${module.id}" needs "${r}" listed before it`);
@@ -66,17 +72,20 @@ export class Game {
   }
   _bindInput() {
     const c = this.canvas;
-    c.addEventListener('pointermove', e => { const p = this._pos(e); this.mouse = p; if (!this.trans) this.top?.onPointerMove?.(p.x, p.y); });
-    c.addEventListener('pointerdown', e => { const p = this._pos(e); this.mouse = p; if (!this.trans) { if (e.button === 2) this.top?.onRightClick?.(); else this.top?.onPointerDown?.(p.x, p.y); } });
+    c.addEventListener('pointermove', e => { const p = this._pos(e); this.mouse = p; if (!this.busy) this.top?.onPointerMove?.(p.x, p.y); });
+    c.addEventListener('pointerdown', e => { const p = this._pos(e); this.mouse = p; if (!this.busy) { if (e.button === 2) this.top?.onRightClick?.(); else this.top?.onPointerDown?.(p.x, p.y); } });
     c.addEventListener('contextmenu', e => e.preventDefault());
-    c.addEventListener('pointerup', e => { const p = this._pos(e); if (!this.trans) this.top?.onPointerUp?.(p.x, p.y); });
-    addEventListener('keydown', e => { if (!this.trans) this.top?.onKey?.(e.key); });
+    c.addEventListener('pointerup', e => { const p = this._pos(e); if (!this.busy) this.top?.onPointerUp?.(p.x, p.y); });
+    addEventListener('keydown', e => { if (!this.busy) this.top?.onKey?.(e.key); });
   }
+
+  get busy() { return !!this.trans || this.loading; }
 
   _snapshot() { const s = this.snap.getContext('2d'); s.clearRect(0, 0, W, H); s.drawImage(this.canvas, 0, 0); }
 
   // Zoom into `focus` (screen point) and show a new scene.
   push(scene, focus = { x: W / 2, y: H / 2 }) {
+    if (focus.world) focus = this.top?.toView?.(focus) ?? focus;     // a thing in a scrolled room: where it is on screen
     this._snapshot();
     this.voice.stop();
     scene.game = this;
@@ -100,9 +109,13 @@ export class Game {
     const frame = now => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       this.time += dt;
-      this.top?.update?.(dt);
-      this.afterUpdate?.(dt);
-      this.draw(dt);
+      if (!this.loading) {                 // the last picture stays up, darkening, until the next room's art is in
+        this.top?.update?.(dt);
+        this.afterUpdate?.(dt);
+        this.draw(dt);
+      } else {
+        this.ctx.fillStyle = 'rgba(7,6,13,.12)'; this.ctx.fillRect(0, 0, W, H);
+      }
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);

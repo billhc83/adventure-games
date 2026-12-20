@@ -142,7 +142,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-bedroom',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { hallway: { x: ROOM.door.x, y: 5.0, dir: 0 } },
     crustSprite: sprites.doorCrystal,
     glows: [...SCONCES.map(x => ({ x: x - .15, y: 5.9, z: 1.9, r: 80 })),

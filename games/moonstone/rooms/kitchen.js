@@ -190,7 +190,7 @@ function definition(sprites) {
   return {
     ...ROOM,
     ambient: 'amb-kitchen',
-    player: sprites.juniper,
+    player: sprites.juniper, actions: { cast: sprites.cast, give: sprites.give },
     entries: { courtyard: { x: DOOR.x, y: 0.9, dir: 4 }, boiler: { x: 7.6, y: 2.2, dir: 6 } },
     wallLook: WALL,
     floorLook: FLOOR,

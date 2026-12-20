@@ -3,7 +3,7 @@
 import { makeSprite, stamp } from '../../../engine/core/props.js';
 import { PPU, COS, toScreen } from '../../../engine/core/proj.js';
 import { RegisterScene } from '../closeups/register.js';
-import { tell } from './talk.js';
+import { tell } from '../../../engine/rooms/news.js';
 
 export const LIBRARIAN = { x: 4.65, y: 5.12 };
 

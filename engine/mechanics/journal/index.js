@@ -2,12 +2,16 @@
 // which is a puzzle until solved and then a description of what was learned.
 // pages = [{ power, puzzle, title, verse: [..], after: [..], footer, say, sayAfter }]; entries = [[powerId, description]].
 // say and sayAfter are optional line ids, read aloud when the lesson is opened and when it is solved.
+// Optional: `aim(game)` returns a line id (or null) written at the foot of the left page, under `aimTitle` (default 'To do';
+// '' for none). A long note starts higher up the page. A game can set `journal.data.seen = false` to make the book glow again.
+// a page's `ready(game)` (default always true) says whether its lesson can be tried yet, and until then the page shows its
+// `waiting` line ids instead of the puzzle.
 import { W, H } from '../../core/proj.js';
-import { roundRect } from '../../core/util.js';
+import { roundRect, wrapText } from '../../core/util.js';
 import { bakePaper, bakeWoodPanel } from '../../core/textures.js';
 import { CloseUp } from '../../core/closeup.js';
 
-export default function journal({ name, title, entries, pages, icon }) {
+export default function journal({ name, title, entries, pages, icon, aim, aimTitle = 'To do' }) {
   return {
     id: 'journal', version: 1, requires: ['powers'],
     state: () => ({ owned: false, seen: false }),
@@ -19,7 +23,7 @@ export default function journal({ name, title, entries, pages, icon }) {
       return { gap: 8, slots: [{
         filled: owned, name, icon: owned ? icon : null,
         glow: t => owned && !seen ? .5 + .5 * Math.sin(t * 6) : 0,
-        open: from => this.game.push(new JournalScene({ title, entries, pages }), from),
+        open: from => this.game.push(new JournalScene({ title, entries, pages, aim, aimTitle }), from),
       }] };
     },
   };
@@ -28,9 +32,9 @@ export default function journal({ name, title, entries, pages, icon }) {
 const PX = 190, PY = 70, PW = 450, PH = 580;                 // left page; right page starts at PX + PW
 
 class JournalScene extends CloseUp {
-  constructor({ title, entries, pages }) {
+  constructor({ title, entries, pages, aim, aimTitle }) {
     super({ backLabel: 'Close book', backInset: 20 });
-    this.title = title; this.entries = entries; this.pages = pages;
+    this.title = title; this.entries = entries; this.pages = pages; this.aim = aim; this.aimTitle = aimTitle;
     this.flash = 0; this.sparks = [];
   }
   onEnter() {
@@ -39,18 +43,19 @@ class JournalScene extends CloseUp {
     this.game.mod.journal.data.seen = true;
     this.lesson = this.pages.find(p => !this.game.mod.powers.has(p.power)) || this.pages.at(-1);
     this.lesson.puzzle.reset();
-    if (!this.learned && this.lesson.say) this.game.voice.play(this.lesson.say);
+    if (!this.learned && this.ready && this.lesson.say) this.game.voice.play(this.lesson.say);
   }
   get learned() { return this.game.mod.powers.has(this.lesson.power); }
+  get ready() { return !this.lesson.ready || this.lesson.ready(this.game); }
   close() { this.game.sound.play('page'); this.game.pop({ learned: this.learnedHere || null }); }
 
   onPointerMove(x, y) { this.mx = x; this.my = y; }
   onPointerDown(x, y) {
     if (this.inBack(x, y)) return this.close();
-    if (!this.learned) this.lesson.puzzle.pointerDown(x, y);
+    if (!this.learned && this.ready) this.lesson.puzzle.pointerDown(x, y);
   }
   onPointerUp(x, y) {
-    if (this.learned) return;
+    if (this.learned || !this.ready) return;
     const solved = this.lesson.puzzle.pointerUp(x, y);
     if (this.lesson.puzzle.changed) this.game.sound.play('line');
     if (solved) this.solve();
@@ -101,10 +106,23 @@ class JournalScene extends CloseUp {
       ctx.fillText(known ? line : 'page not yet written', PX + 110, y + 18);
     });
     ctx.textAlign = 'center';
+    const aim = this.aim?.(this.game);
+    if (aim) {                                                   // the note at the foot of the left page
+      ctx.font = 'italic 22px Georgia, serif';
+      const text = wrapText(ctx, this.game.line(aim), PW - 140), up = Math.max(0, text.length - 3) * 28;
+      const top = PY + PH - 150 - up;
+      ctx.strokeStyle = '#a88a52'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(PX + 90, top); ctx.lineTo(PX + PW - 90, top); ctx.stroke();
+      if (this.aimTitle) { ctx.fillStyle = '#7a5a30'; ctx.font = '20px Georgia, serif'; ctx.fillText(this.aimTitle, PX + PW / 2, top + 30); }
+      ctx.fillStyle = '#4a3320'; ctx.font = 'italic 22px Georgia, serif';
+      text.forEach((l, i) => ctx.fillText(l, PX + PW / 2, top + 62 + i * 28));
+    }
 
     // ---- right: the lesson
     const rx = PX + PW;
-    if (!this.learned) {
+    if (!this.learned && !this.ready) {
+      ctx.fillStyle = 'rgba(74,51,32,.55)'; ctx.font = 'italic 26px Georgia, serif';
+      (lesson.waiting || []).forEach((l, i) => ctx.fillText(this.game.line(l), rx + PW / 2, PY + 280 + i * 36));
+    } else if (!this.learned) {
       ctx.fillStyle = '#4a3320'; ctx.font = 'italic 32px Georgia, serif'; ctx.fillText(lesson.title, rx + PW / 2, PY + 66);
       ctx.font = '24px Georgia, serif';
       lesson.verse.forEach((l, i) => ctx.fillText(l, rx + PW / 2, PY + 120 + i * 34));

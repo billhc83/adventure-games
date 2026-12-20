@@ -94,7 +94,7 @@ export function makeCompanion(sprite, { id, name, x, y, hints, lead, reactions =
       if (!hop && dist > .3) p.dir = dirOf(dx, dy);            // resting: look at the player
     }
     p.sortY = p.y;
-    const a = anchor(); p.center = { x: a.x, y: a.y - 18 };
+    const a = anchor(); p.center = { x: a.x, y: a.y - 18, world: true };
   };
 
   p.draw = (ctx) => {

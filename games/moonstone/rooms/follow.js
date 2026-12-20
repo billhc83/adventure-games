@@ -1,5 +1,6 @@
 // Which room needs the player next, and the way there. Button gives their own room's hint while the next thing to do
 // is where they are; otherwise they hop to the door that leads toward it.
+import { nextRoom as route, leadFrom as lead } from '../../../engine/rooms/route.js';
 import { PLACES, taken } from './pieces.js';
 import { LININGS } from './pickup.js';
 
@@ -58,24 +59,7 @@ export function goals(game) {
   return ['rafters'];
 }
 
-// The next room on the shortest way from `here` to any of `targets`, or null if `here` is one of them.
-export function nextRoom(here, targets) {
-  if (!targets.length || targets.includes(here)) return null;
-  const queue = Object.keys(EXITS[here]).map(room => [room, room]), seen = new Set([here]);
-  for (const [room, first] of queue) {
-    if (targets.includes(room)) return first;
-    if (seen.has(room)) continue;
-    seen.add(room);
-    queue.push(...Object.keys(EXITS[room]).map(next => [next, first]));
-  }
-  return null;
-}
+export const nextRoom = (here, targets) => route(EXITS, here, targets);
 
 // For a companion: where to lead the player from room `here`, if the next thing to do is somewhere else.
-export const leadFrom = here => (room) => {
-  const next = nextRoom(here, goals(room.game));
-  if (!next) return null;
-  const { use } = room.props.find(p => p.id === EXITS[here][next]);
-  const aside = use.x > room.def.w / 2 ? -.9 : .9;        // beside the door, not on top of it
-  return { x: use.x + aside, y: use.y, line: 'frog.follow' };
-};
+export const leadFrom = here => lead({ exits: EXITS, goals, line: 'frog.follow' }, here);

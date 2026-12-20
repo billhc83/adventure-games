@@ -34,7 +34,7 @@ export function makeBox(def, detail) {
   const fl = toScreen(x0, y0, 0), fr = toScreen(x1, y0, 0), tl = toScreen(x0, y0, p.h), bk = toScreen(x0, y1, p.h);
   p.rect = { x: fl.x, y: bk.y, w: fr.x - fl.x, h: fl.y - bk.y };      // whole silhouette on screen
   p.geom = { fl, fr, tl, bk, front: { x: fl.x, y: tl.y, w: fr.x - fl.x, h: fl.y - tl.y }, top: { x: fl.x, y: bk.y, w: fr.x - fl.x, h: tl.y - bk.y } };
-  p.center = { x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2 };
+  p.center = { x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2, world: true };
   p.hit = (sx, sy) => sx >= p.rect.x && sx <= p.rect.x + p.rect.w && sy >= p.rect.y && sy <= p.rect.y + p.rect.h;
   p.draw = (ctx, room) => {
     const { front, top } = p.geom;
@@ -68,7 +68,7 @@ export function makeSprite(def, sprite) {
   const m = sprite.meta, k = PPU / m.ppu, dir = sprite.dirs[def.dir || 0];
   const f = toScreen(p.x, p.y, 0);
   p.rect = { x: f.x - m.anchorX * k, y: f.y - m.anchorY * k, w: m.size * k, h: m.size * k };
-  p.center = { x: f.x, y: f.y - (def.h || .8) * COS * PPU / 2 };
+  p.center = { x: f.x, y: f.y - (def.h || .8) * COS * PPU / 2, world: true };
   p.hit = (sx, sy) => {
     const ix = Math.floor((sx - p.rect.x) / k), iy = Math.floor((sy - p.rect.y) / k);
     return ix >= 0 && iy >= 0 && ix < m.size && iy < m.size && dir.alpha[iy * m.size + ix] > 200;
@@ -83,6 +83,7 @@ export function makeSprite(def, sprite) {
 // A small sprite drawn over something else, centred on (x, y): a flame on a candle, a scrap pinned to a shelf.
 export function stamp(ctx, sprite, x, y, { scale = 1, turn = 0, alpha = 1, shadow = 0 } = {}) {
   const m = sprite.meta, k = PPU / m.ppu * scale, dir = sprite.dirs[0];
+  if (dir.alpha && !dir.alpha.length) return;          // not unpacked yet (art.js): the middle cannot be found
   if (!dir.middle) {                                   // the middle of its solid pixels, found once
     let x0 = m.size, y0 = m.size, x1 = 0, y1 = 0;
     for (let i = 0; i < dir.alpha.length; i++) {
@@ -113,7 +114,7 @@ export function makeWallSpot(def, roomD, roomW, wallH) {
   p.quad = [[p.x - p.w / 2, z0], [p.x + p.w / 2, z0], [p.x + p.w / 2, z0 + p.h], [p.x - p.w / 2, z0 + p.h]].map(([wx, z]) => ({ x: X(wx, z), y: Y(z) }));
   const xs = p.quad.map(q => q.x), ys = p.quad.map(q => q.y);
   p.rect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-  p.center = { x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2 };
+  p.center = { x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2, world: true };
   p.use = def.use || { x: p.x, y: roomD - .6 };
   p.sortY = roomD;
   p.hit = (sx, sy) => sx >= p.rect.x && sx <= p.rect.x + p.rect.w && sy >= p.rect.y && sy <= p.rect.y + p.rect.h;
